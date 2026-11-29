@@ -1,0 +1,1530 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f7f3ec" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="AVANCE.京橋" />
+    <link rel="icon" type="image/png" href="data:image/png;base64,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" />
+    <link rel="apple-touch-icon" href="data:image/png;base64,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" />
+    <link rel="manifest" href="data:application/octet-stream;base64,eyJiYWNrZ3JvdW5kX2NvbG9yIjoiI2Y3ZjNlYyIsImRlc2NyaXB0aW9uIjoiQVZBTkNFLuS6rOapiyDjgrnjgr/jg4Pjg5XlsILnlKjjg4Hjg7zjg6DjgqLjg5fjg6oiLCJkaXNwbGF5Ijoic3RhbmRhbG9uZSIsImljb25zIjpbeyJwdXJwb3NlIjoiYW55Iiwic2l6ZXMiOiIxOTJ4MTkyIiwic3JjIjoiaWNvbi0xOTIucG5nIiwidHlwZSI6ImltYWdlL3BuZyJ9LHsicHVycG9zZSI6ImFueSIsInNpemVzIjoiNTEyeDUxMiIsInNyYyI6Imljb24tNTEyLnBuZyIsInR5cGUiOiJpbWFnZS9wbmcifSx7InB1cnBvc2UiOiJtYXNrYWJsZSIsInNpemVzIjoiNTEyeDUxMiIsInNyYyI6Imljb24tbWFza2FibGUtNTEyLnBuZyIsInR5cGUiOiJpbWFnZS9wbmcifV0sImxhbmciOiJqYSIsIm5hbWUiOiJBVkFOQ0Uu5Lqs5qmLIOODgeODvOODoOOCouODl+ODqiIsIm9yaWVudGF0aW9uIjoicG9ydHJhaXQiLCJzY29wZSI6Ii4uLyIsInNob3J0X25hbWUiOiJBVkFOQ0Uu5Lqs5qmLIiwic3RhcnRfdXJsIjoiLi4vIiwidGhlbWVfY29sb3IiOiIjZjdmM2VjIn0=" />
+    <title>美容室チームアプリ｜AVANCE.京橋</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f7f3ec;
+        --bg-grad: #efe8da;
+        --surface: #fffdf8;
+        --surface-2: #f2ecdf;
+        --ink: #3b3733;
+        --ink-soft: #71695d;
+        --ink-faint: #9a9184;
+        --line: #e2dac8;
+        --line-soft: #ece5d5;
+        --accent: #a08b6d;
+        --accent-deep: #7d6a4f;
+        --accent-soft: #efe7d7;
+        --danger: #b3564a;
+        --danger-soft: #f9e9e6;
+        --ok: #5f7d4f;
+        --shadow: 0 1px 2px rgba(90, 74, 52, .05), 0 8px 24px -12px rgba(90, 74, 52, .18);
+        --radius: 16px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          color-scheme: dark;
+          --bg: #211e1a;
+          --bg-grad: #292520;
+          --surface: #2c2823;
+          --surface-2: #363129;
+          --ink: #ede8dd;
+          --ink-soft: #bcb2a1;
+          --ink-faint: #8f8574;
+          --line: #4a4438;
+          --line-soft: #3c372e;
+          --accent: #c6ad87;
+          --accent-deep: #d8c096;
+          --accent-soft: #3d362b;
+          --danger: #e08a7d;
+          --danger-soft: #45302c;
+          --ok: #a3c48d;
+          --shadow: 0 1px 2px rgba(0,0,0,.3), 0 10px 26px -12px rgba(0,0,0,.55);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        font-family: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif;
+        background: linear-gradient(180deg, var(--bg) 0%, var(--bg-grad) 100%);
+        background-attachment: fixed;
+        color: var(--ink);
+        font-size: 15px;
+        line-height: 1.65;
+      }
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]), textarea, a.btn {
+        min-height: 2.25rem;
+      }
+      button { font: inherit; cursor: pointer; }
+      input, textarea, select {
+        font: inherit; font-size: 16px; color: var(--ink);
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: 12px; padding: 10px 12px; width: 100%;
+      }
+      input:focus, textarea:focus, select:focus { outline: 2px solid var(--accent); outline-offset: 0; border-color: transparent; }
+      textarea { resize: vertical; min-height: 5.5em; }
+      label.flabel { display: block; font-size: 12.5px; font-weight: 700; color: var(--ink-soft); margin: 14px 0 6px; letter-spacing: .04em; }
+      label.flabel:first-child { margin-top: 0; }
+      .wrap { max-width: 600px; margin: 0 auto; padding: 0 16px calc(32px + env(safe-area-inset-bottom)); }
+      .hidden { display: none !important; }
+
+      /* ---------- common parts ---------- */
+      .card {
+        background: var(--surface); border: 1px solid var(--line-soft);
+        border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px;
+      }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+        border-radius: 999px; border: 1px solid var(--accent);
+        background: var(--accent); color: #fff; font-weight: 700;
+        padding: 8px 18px; font-size: 14px; text-decoration: none;
+      }
+      @media (prefers-color-scheme: dark) { .btn { color: #26221c; } }
+      .btn.ghost { background: transparent; color: var(--accent-deep); }
+      .btn.plain { background: var(--surface); border-color: var(--line); color: var(--ink); font-weight: 500; }
+      .btn.danger { background: var(--danger); border-color: var(--danger); color: #fff; }
+      .btn.small { padding: 4px 12px; font-size: 12.5px; min-height: 2rem; }
+      .btn:disabled { opacity: .45; cursor: default; }
+      .btnrow { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+      .muted { color: var(--ink-soft); font-size: 13px; }
+      .faint { color: var(--ink-faint); font-size: 12px; }
+      .error {
+        background: var(--danger-soft); color: var(--danger); border-radius: 12px;
+        padding: 10px 14px; font-size: 13.5px; margin: 12px 0; white-space: pre-wrap;
+      }
+      .notice {
+        background: var(--accent-soft); color: var(--ink); border-radius: 12px;
+        padding: 12px 14px; font-size: 13.5px; margin: 12px 0;
+      }
+      .empty { text-align: center; color: var(--ink-faint); padding: 34px 12px; font-size: 13.5px; }
+      .loading { text-align: center; color: var(--ink-faint); padding: 40px 12px; font-size: 13.5px; letter-spacing: .1em; }
+
+      /* sub-page header */
+      .pagehead {
+        position: sticky; top: 0; z-index: 20;
+        display: flex; align-items: center; gap: 10px;
+        padding: calc(10px + env(safe-area-inset-top)) 16px 10px;
+        background: color-mix(in srgb, var(--bg) 88%, transparent);
+        backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+        max-width: 600px; margin: 0 auto;
+      }
+      .pagehead h2 {
+        font-family: "Zen Old Mincho", "Hiragino Mincho ProN", serif;
+        font-size: 19px; font-weight: 700; margin: 0; letter-spacing: .06em; flex: 1;
+      }
+      .backbtn {
+        display: inline-flex; align-items: center; gap: 2px;
+        background: var(--surface); border: 1px solid var(--line); color: var(--ink);
+        border-radius: 999px; padding: 6px 14px 6px 10px; font-size: 13.5px; font-weight: 500;
+        box-shadow: var(--shadow);
+      }
+
+      /* ---------- login ---------- */
+      .login-wrap { max-width: 600px; margin: 0 auto; padding: calc(28px + env(safe-area-inset-top)) 20px calc(28px + env(safe-area-inset-bottom)); }
+      .login-brand { text-align: center; margin-bottom: 26px; }
+      .login-brand img { width: 84px; height: 84px; border-radius: 22px; box-shadow: var(--shadow); }
+      .login-brand .store {
+        font-family: "Zen Old Mincho", "Hiragino Mincho ProN", serif;
+        font-size: 25px; font-weight: 700; letter-spacing: .08em; margin: 14px 0 2px;
+      }
+      .login-brand .sub { color: var(--ink-soft); font-size: 12.5px; letter-spacing: .22em; }
+      .picker { display: grid; gap: 10px; }
+      .picker button {
+        display: flex; align-items: center; gap: 12px; text-align: left;
+        background: var(--surface); border: 1px solid var(--line-soft); border-radius: var(--radius);
+        box-shadow: var(--shadow); padding: 14px 16px; color: var(--ink); font-size: 16px; font-weight: 700;
+      }
+      .picker button .avatar {
+        width: 40px; height: 40px; border-radius: 50%; flex: none;
+        background: var(--accent-soft); color: var(--accent-deep);
+        display: flex; align-items: center; justify-content: center; font-size: 17px;
+        font-family: "Zen Old Mincho", serif;
+      }
+      .rolebadge {
+        font-size: 11px; font-weight: 700; letter-spacing: .05em; border-radius: 999px;
+        padding: 2px 9px; background: var(--surface-2); color: var(--ink-soft); white-space: nowrap;
+      }
+      .rolebadge.admin { background: var(--accent); color: #fff; }
+      @media (prefers-color-scheme: dark) { .rolebadge.admin { color: #26221c; } }
+      .install-hint {
+        margin-top: 28px; border: 1px dashed var(--accent); border-radius: var(--radius);
+        padding: 14px 16px; font-size: 13px; color: var(--ink-soft); background: var(--surface);
+      }
+      .install-hint b { color: var(--ink); }
+
+      /* ---------- home ---------- */
+      .home-view { min-height: 100dvh; display: flex; flex-direction: column; max-width: 600px; margin: 0 auto; padding: calc(14px + env(safe-area-inset-top)) 16px calc(12px + env(safe-area-inset-bottom)); }
+      .home-top { display: flex; align-items: flex-start; gap: 10px; padding: 4px 2px 12px; }
+      .home-top .store {
+        font-family: "Zen Old Mincho", "Hiragino Mincho ProN", serif;
+        font-size: 24px; font-weight: 700; letter-spacing: .07em; margin: 0; flex: 1; line-height: 1.35;
+      }
+      .home-top .who { font-size: 12px; color: var(--ink-soft); margin-top: 2px; }
+      .gearbtn {
+        flex: none; width: 44px; height: 44px; border-radius: 50%;
+        background: var(--surface); border: 1px solid var(--line-soft); box-shadow: var(--shadow);
+        display: flex; align-items: center; justify-content: center; color: var(--ink-soft);
+      }
+      .home-grid { flex: 1; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(4, 1fr); gap: 12px; min-height: 0; }
+      .home-grid button {
+        background: var(--surface); border: 1px solid var(--line-soft); border-radius: 20px;
+        box-shadow: var(--shadow); color: var(--ink);
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 9px;
+        font-size: 15.5px; font-weight: 700; letter-spacing: .05em; padding: 10px 6px;
+      }
+      .home-grid button:active { transform: scale(.985); }
+      .home-grid .ic {
+        width: 46px; height: 46px; border-radius: 50%; background: var(--accent-soft);
+        display: flex; align-items: center; justify-content: center; color: var(--accent-deep);
+      }
+      .home-grid .ic svg { width: 24px; height: 24px; }
+      .home-foot { display: flex; justify-content: center; gap: 8px; padding-top: 12px; }
+      .home-foot button {
+        background: none; border: none; color: var(--ink-faint); font-size: 12.5px;
+        text-decoration: underline; text-underline-offset: 3px; padding: 6px 10px;
+      }
+
+      /* ---------- videos ---------- */
+      .chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 4px 0 16px; }
+      .chip {
+        border-radius: 999px; border: 1.5px solid var(--chip, var(--line));
+        background: var(--surface); color: var(--ink); font-size: 13px; font-weight: 700;
+        padding: 6px 14px; display: inline-flex; align-items: center; gap: 7px;
+      }
+      .chip .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--chip, var(--ink-faint)); flex: none; }
+      .chip.on { background: var(--chipbg, var(--accent-soft)); border-color: var(--chip, var(--accent)); }
+      .gbadge {
+        display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 700;
+        border-radius: 999px; padding: 2.5px 10px; background: var(--gbg, var(--surface-2)); color: var(--gfg, var(--ink-soft));
+      }
+      .gbadge .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--gdot, var(--ink-faint)); }
+      .video-card { padding: 0; overflow: hidden; margin-bottom: 14px; }
+      .video-card .thumb { display: block; position: relative; aspect-ratio: 16/9; background: var(--surface-2); }
+      .video-card .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .video-card .thumb .play {
+        position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+      }
+      .video-card .thumb .play span {
+        width: 52px; height: 52px; border-radius: 50%; background: rgba(38, 33, 26, .62);
+        display: flex; align-items: center; justify-content: center; color: #fff;
+      }
+      .video-card .meta { padding: 12px 14px 14px; }
+      .video-card .vtitle { font-weight: 700; font-size: 15px; line-height: 1.5; margin: 0 0 8px; }
+      .genre-pick { display: flex; flex-wrap: wrap; gap: 8px; }
+      .genre-pick button {
+        border-radius: 999px; border: 1.5px solid var(--chip, var(--line)); background: var(--surface);
+        font-size: 13px; font-weight: 700; padding: 6px 13px; color: var(--ink);
+        display: inline-flex; align-items: center; gap: 7px;
+      }
+      .genre-pick button .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--chip, var(--ink-faint)); }
+      .genre-pick button.on { background: var(--chipbg, var(--accent-soft)); border-color: var(--chip, var(--accent)); }
+
+      /* ---------- calendar ---------- */
+      .cal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+      .cal-head .ym { font-family: "Zen Old Mincho", serif; font-size: 18px; font-weight: 700; letter-spacing: .05em; }
+      .cal-head button {
+        width: 40px; height: 40px; border-radius: 50%; background: var(--surface);
+        border: 1px solid var(--line); color: var(--ink); font-size: 17px; box-shadow: var(--shadow);
+      }
+      table.cal { width: 100%; border-collapse: separate; border-spacing: 3px; }
+      table.cal th { font-size: 11.5px; color: var(--ink-faint); font-weight: 700; padding: 4px 0; }
+      table.cal th.sun { color: var(--danger); }
+      table.cal th.sat { color: #5b7ba0; }
+      table.cal td { padding: 0; }
+      .cal-day {
+        width: 100%; aspect-ratio: 1; border: none; border-radius: 12px; background: transparent;
+        color: var(--ink); font-size: 14px; position: relative; display: flex; flex-direction: column;
+        align-items: center; justify-content: center; gap: 1px; padding: 2px;
+      }
+      .cal-day .dots { display: flex; gap: 3px; height: 6px; }
+      .cal-day .dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); display: block; }
+      .cal-day.today { box-shadow: inset 0 0 0 1.5px var(--accent); font-weight: 700; }
+      .cal-day.sel { background: var(--accent); color: #fff; font-weight: 700; }
+      .cal-day.sel .dots i { background: #fff; }
+      .cal-day.dim { color: var(--ink-faint); opacity: .45; }
+
+      /* ---------- posts / lists ---------- */
+      .post { margin-bottom: 12px; }
+      .post .phead { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+      .post .pauthor { font-weight: 700; font-size: 14px; }
+      .post .ptime { font-size: 11.5px; color: var(--ink-faint); }
+      .post .pbody { margin: 6px 0 0; white-space: pre-wrap; word-break: break-word; font-size: 14.5px; }
+      .post .pactions { display: flex; gap: 4px; margin-top: 8px; flex-wrap: wrap; }
+      .mini-btn {
+        background: none; border: none; color: var(--ink-soft); font-size: 12.5px; font-weight: 700;
+        padding: 6px 10px; border-radius: 8px; text-decoration: underline; text-underline-offset: 3px;
+      }
+      .mini-btn.danger { color: var(--danger); }
+      .replies { margin-top: 10px; border-top: 1px solid var(--line-soft); padding-top: 10px; display: grid; gap: 10px; }
+      .reply { background: var(--surface-2); border-radius: 12px; padding: 9px 12px; font-size: 13.5px; }
+      .reply .rauthor { font-weight: 700; font-size: 12.5px; margin-right: 8px; }
+      .reply .rbody { white-space: pre-wrap; word-break: break-word; }
+      .reply-form { display: flex; gap: 8px; margin-top: 10px; }
+      .reply-form input { flex: 1; }
+      .composer { margin-bottom: 16px; }
+      .listcard { margin-bottom: 12px; }
+      .listcard h3 { margin: 0 0 4px; font-size: 16px; font-family: "Zen Old Mincho", serif; letter-spacing: .03em; }
+      .kv { font-size: 13.5px; margin-top: 8px; }
+      .kv .k { display: inline-block; font-size: 11px; font-weight: 700; color: var(--accent-deep); background: var(--accent-soft); border-radius: 6px; padding: 1px 8px; margin-right: 8px; letter-spacing: .05em; vertical-align: 1px; }
+      .kv .v { white-space: pre-wrap; word-break: break-word; }
+      .news-card h3 { font-size: 16.5px; }
+      .staff-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+      .staff-row .sname { font-weight: 700; font-size: 15.5px; }
+      .statusbadge { font-size: 11px; font-weight: 700; border-radius: 999px; padding: 2px 9px; background: var(--surface-2); color: var(--ink-soft); }
+      .statusbadge.off { background: var(--danger-soft); color: var(--danger); }
+      .initiative-title { font-family: "Zen Old Mincho", serif; font-size: 21px; font-weight: 700; letter-spacing: .04em; margin: 2px 0 10px; }
+      .initiative-body { white-space: pre-wrap; word-break: break-word; font-size: 15px; }
+
+      /* ---------- modal / toast ---------- */
+      .modal-bg {
+        position: fixed; inset: 0; background: rgba(35, 30, 24, .45); z-index: 50;
+        display: flex; align-items: center; justify-content: center; padding: 20px;
+      }
+      .modal-box { background: var(--surface); border-radius: 20px; padding: 22px 20px; max-width: 420px; width: 100%; box-shadow: var(--shadow); }
+      .modal-box p { margin: 0 0 18px; font-size: 14.5px; white-space: pre-wrap; }
+      #toast {
+        position: fixed; left: 50%; bottom: calc(26px + env(safe-area-inset-bottom)); transform: translateX(-50%) translateY(20px);
+        background: var(--ink); color: var(--bg); font-size: 13.5px; font-weight: 700;
+        padding: 11px 20px; border-radius: 999px; opacity: 0; pointer-events: none; transition: all .25s; z-index: 60;
+        max-width: 88vw; text-align: center; box-shadow: var(--shadow);
+      }
+      #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+      .section-gap { margin-top: 18px; }
+      h3.secttl { font-family: "Zen Old Mincho", serif; font-size: 16.5px; letter-spacing: .05em; margin: 22px 0 10px; }
+    </style>
+  </head>
+  <body>
+
+    <!-- ================= ログイン ================= -->
+    <div id="view-login" class="login-wrap hidden">
+      <div class="login-brand">
+        <img src="data:image/png;base64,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" alt="" />
+        <p class="store" id="login-store">読み込み中…</p>
+        <p class="sub">STAFF TEAM APP</p>
+      </div>
+
+      <div id="login-error"></div>
+
+      <div id="picker-area">
+        <p class="muted" style="text-align:center; margin: 0 0 12px;">自分の名前を選んでください</p>
+        <div class="picker" id="picker"></div>
+      </div>
+
+      <div id="pin-area" class="card hidden" style="margin-top:16px;">
+        <p style="margin:0 0 4px; font-weight:700;" id="pin-title">PINを入力</p>
+        <p class="muted" style="margin:0 0 10px;" id="pin-desc"></p>
+        <form id="pin-form">
+          <label class="flabel" for="pin-input">ログイン用PIN（4〜8桁の数字）</label>
+          <input id="pin-input" type="password" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="例：1234" />
+          <div id="pin-error"></div>
+          <div class="btnrow">
+            <button type="submit" class="btn" id="pin-submit">入る</button>
+            <button type="button" class="btn plain" id="pin-back">名前を選び直す</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="setup-area" class="card hidden" style="margin-top:16px;">
+        <p style="margin:0 0 4px; font-weight:700;">管理者の初期設定</p>
+        <p class="muted" style="margin:0 0 6px;">はじめて使う管理者アカウントです。管理者から渡された「初期設定コード」と、これから使うPINを設定してください。</p>
+        <form id="setup-form">
+          <label class="flabel" for="setup-code">初期設定コード</label>
+          <input id="setup-code" type="text" autocomplete="off" placeholder="初期設定コードを入力" />
+          <label class="flabel" for="setup-pin">新しいPIN（4〜8桁の数字）</label>
+          <input id="setup-pin" type="password" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="例：1234" />
+          <label class="flabel" for="setup-pin2">新しいPIN（確認）</label>
+          <input id="setup-pin2" type="password" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="もう一度入力" />
+          <div id="setup-error"></div>
+          <div class="btnrow">
+            <button type="submit" class="btn" id="setup-submit">PINを設定して入る</button>
+            <button type="button" class="btn plain" id="setup-back">名前を選び直す</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="nopin-area" class="hidden"></div>
+
+      <div class="install-hint">
+        <b>ホーム画面に追加すると、アプリのように使えます。</b><br />
+        iPhone：下の共有ボタン（□に↑のマーク）→「ホーム画面に追加」<br />
+        Android：右上のメニュー（︙）→「ホーム画面に追加」<br />
+        次からはホーム画面のアイコンから直接開けます。
+      </div>
+    </div>
+
+    <!-- ================= ホーム ================= -->
+    <div id="view-home" class="home-view hidden">
+      <div class="home-top">
+        <div style="flex:1; min-width:0;">
+          <h1 class="store" id="home-store">店舗名</h1>
+          <p class="who" id="home-who"></p>
+        </div>
+        <button class="gearbtn hidden" id="gear-btn" aria-label="管理者設定">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h0a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h0a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v0a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+      </div>
+      <div class="home-grid" id="home-grid"></div>
+      <div class="home-foot">
+        <button id="pinchange-btn">PINを変更</button>
+        <button id="switch-btn">プロフィールを切り替え</button>
+      </div>
+    </div>
+
+    <!-- ================= サブページ共通枠 ================= -->
+    <div id="view-page" class="hidden">
+      <div class="pagehead">
+        <button class="backbtn" id="back-btn">‹ ホーム</button>
+        <h2 id="page-title"></h2>
+      </div>
+      <div class="wrap" id="page-body"></div>
+    </div>
+
+    <!-- 確認モーダル -->
+    <div id="modal" class="modal-bg hidden">
+      <div class="modal-box">
+        <p id="modal-text"></p>
+        <div class="btnrow" style="justify-content:flex-end; margin-top:0;">
+          <button class="btn plain" id="modal-cancel">キャンセル</button>
+          <button class="btn danger" id="modal-ok">削除する</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast"></div>
+
+    <script>
+      "use strict";
+      /* ============ Supabase 接続 ============ */
+      var SUPABASE_URL = "https://eqxhoruvdtvbokbfdylj.supabase.co";
+      var SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVxeGhvcnV2ZHR2Ym9rYmZkeWxqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU5MjU3MDQsImV4cCI6MjExMTUwMTcwNH0.a9djLpnrRoRNYhR0gJO0nNHBtis-qwCduhs4StHygwU";
+
+      function sb(path, opts) {
+        opts = opts || {};
+        var headers = {
+          "apikey": SUPABASE_ANON_KEY,
+          "Authorization": "Bearer " + SUPABASE_ANON_KEY,
+          "Content-Type": "application/json"
+        };
+        if (opts.headers) { for (var k in opts.headers) headers[k] = opts.headers[k]; }
+        var init = { method: opts.method || "GET", headers: headers };
+        if (opts.body) init.body = opts.body;
+        return fetch(SUPABASE_URL + "/rest/v1/" + path, init).then(function (res) {
+          if (!res.ok) {
+            return res.text().then(function (t) {
+              throw new Error("通信エラー（" + res.status + "）" + (t ? "：" + t.slice(0, 160) : ""));
+            });
+          }
+          if (res.status === 204) return null;
+          return res.text().then(function (t) { return t ? JSON.parse(t) : null; });
+        }, function () {
+          throw new Error("通信できませんでした。電波の良い場所で、もう一度お試しください。");
+        });
+      }
+      function rpc(name, args) {
+        return sb("rpc/" + name, { method: "POST", body: JSON.stringify(args) });
+      }
+      function dbInsert(table, obj) {
+        return sb(table, { method: "POST", headers: { "Prefer": "return=representation" }, body: JSON.stringify(obj) });
+      }
+      function dbUpdate(table, query, obj) {
+        return sb(table + "?" + query, { method: "PATCH", headers: { "Prefer": "return=representation" }, body: JSON.stringify(obj) });
+      }
+      function dbDelete(table, query) {
+        return sb(table + "?" + query, { method: "DELETE" });
+      }
+
+      /* ============ 共通ユーティリティ ============ */
+      function $(id) { return document.getElementById(id); }
+      function esc(s) {
+        return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+        });
+      }
+      function fmtDateTime(iso) {
+        if (!iso) return "";
+        var d = new Date(iso);
+        if (isNaN(d.getTime())) return "";
+        return d.toLocaleDateString("ja-JP", { month: "numeric", day: "numeric" }) + " " +
+               d.toLocaleTimeString("ja-JP", { hour: "2-digit", minute: "2-digit" });
+      }
+      function fmtDate(ymd) {
+        if (!ymd) return "";
+        var p = String(ymd).slice(0, 10).split("-");
+        if (p.length !== 3) return esc(ymd);
+        return Number(p[1]) + "月" + Number(p[2]) + "日";
+      }
+      var toastTimer = null;
+      function toast(msg) {
+        var t = $("toast");
+        t.textContent = msg;
+        t.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { t.classList.remove("show"); }, 2400);
+      }
+      function errBox(el, e) {
+        el.innerHTML = '<div class="error">' + esc(e && e.message ? e.message : "エラーが発生しました") + "</div>";
+      }
+      var confirmResolve = null;
+      function askConfirm(text, okLabel) {
+        $("modal-text").textContent = text;
+        $("modal-ok").textContent = okLabel || "削除する";
+        $("modal").classList.remove("hidden");
+        return new Promise(function (res) { confirmResolve = res; });
+      }
+      $("modal-cancel").addEventListener("click", function () { $("modal").classList.add("hidden"); if (confirmResolve) confirmResolve(false); });
+      $("modal-ok").addEventListener("click", function () { $("modal").classList.add("hidden"); if (confirmResolve) confirmResolve(true); });
+
+      function youtubeId(url) {
+        if (!url) return null;
+        var m = String(url).match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?[^#]*v=|shorts\/|embed\/|live\/))([A-Za-z0-9_-]{6,})/);
+        return m ? m[1] : null;
+      }
+      function validPin(pin) { return /^\d{4,8}$/.test(pin || ""); }
+
+      /* ============ ジャンル定義 ============ */
+      var GENRES = [
+        { name: "アシスタント検定", bg: "#e4eddc", fg: "#435f38", dot: "#7a9a63" },
+        { name: "スタイリスト検定", bg: "#dde8f1", fg: "#38536f", dot: "#6d90b5" },
+        { name: "スタイルカット",   bg: "#f7e4da", fg: "#83482f", dot: "#c07b57" },
+        { name: "応用技術",         bg: "#eee2f0", fg: "#5f4268", dot: "#9a76a8" },
+        { name: "知識学び",         bg: "#f4edd3", fg: "#6f5f22", dot: "#b3a04e" }
+      ];
+      var GENRE_NONE = { name: "ジャンル未設定", bg: "", fg: "", dot: "#b0a894" };
+      function genreOf(name) {
+        for (var i = 0; i < GENRES.length; i++) if (GENRES[i].name === name) return GENRES[i];
+        return null;
+      }
+      function genreBadge(genreName) {
+        var g = genreOf(genreName);
+        if (!g) return '<span class="gbadge"><span class="dot"></span>ジャンル未設定</span>';
+        return '<span class="gbadge" style="--gbg:' + g.bg + ";--gfg:" + g.fg + ";--gdot:" + g.dot + '"><span class="dot"></span>' + esc(g.name) + "</span>";
+      }
+      function genreStyleAttr(g) {
+        return 'style="--chip:' + g.dot + ";--chipbg:" + g.bg + '"';
+      }
+
+      /* ============ 状態 ============ */
+      var LS_KEY = "avance_kyobashi_team_staff_id";
+      var me = null;            // {id, name, role, has_pin}
+      var adminPin = null;      // 管理者PIN（メモリのみ保持）
+      var appSettings = { store_name: "", initiative_title: "", initiative_body: "" };
+      var staffCache = [];
+      var selectedStaff = null;
+
+      function isAdmin() { return me && me.role === "admin"; }
+      function canModify(authorId) { return me && (isAdmin() || authorId === me.id); }
+
+      /* ============ 画面遷移 ============ */
+      function showOnly(id) {
+        ["view-login", "view-home", "view-page"].forEach(function (v) { $(v).classList.add("hidden"); });
+        $(id).classList.remove("hidden");
+        window.scrollTo(0, 0);
+      }
+      function openPage(title, renderFn) {
+        $("page-title").textContent = title;
+        $("page-body").innerHTML = '<div class="loading">読み込み中…</div>';
+        showOnly("view-page");
+        renderFn($("page-body"));
+      }
+      $("back-btn").addEventListener("click", function () { showHome(); });
+
+      /* ============ 設定の読み込み ============ */
+      function loadSettings() {
+        return sb("settings?select=*&id=eq.1").then(function (rows) {
+          if (rows && rows[0]) appSettings = rows[0];
+          $("home-store").textContent = appSettings.store_name || "美容室チームアプリ";
+          $("login-store").textContent = appSettings.store_name || "美容室チームアプリ";
+          document.title = "美容室チームアプリ｜" + (appSettings.store_name || "");
+        });
+      }
+
+      /* ============ ログイン ============ */
+      function loadPicker() {
+        return sb("staff_public?select=*&status=eq.active&order=id.asc").then(function (rows) {
+          staffCache = rows || [];
+          var box = $("picker");
+          box.innerHTML = "";
+          if (!staffCache.length) {
+            box.innerHTML = '<div class="empty">登録されているスタッフがいません。<br />管理者にお問い合わせください。</div>';
+            return;
+          }
+          staffCache.forEach(function (s) {
+            var b = document.createElement("button");
+            b.type = "button";
+            b.innerHTML = '<span class="avatar">' + esc((s.name || "？").slice(0, 1)) + "</span>" +
+              "<span style='flex:1;'>" + esc(s.name) + "</span>" +
+              (s.role === "admin" ? '<span class="rolebadge admin">管理者</span>' : '<span class="rolebadge">スタッフ</span>');
+            b.addEventListener("click", function () { selectStaff(s); });
+            box.appendChild(b);
+          });
+        });
+      }
+      function selectStaff(s) {
+        selectedStaff = s;
+        $("pin-area").classList.add("hidden");
+        $("setup-area").classList.add("hidden");
+        $("nopin-area").classList.add("hidden");
+        $("pin-error").innerHTML = "";
+        $("setup-error").innerHTML = "";
+        if (s.has_pin) {
+          $("pin-title").textContent = s.name + " さん";
+          $("pin-desc").textContent = "ログイン用PINを入力してください。";
+          $("pin-input").value = "";
+          $("pin-area").classList.remove("hidden");
+          setTimeout(function () { $("pin-input").focus(); }, 60);
+        } else if (s.role === "admin") {
+          $("setup-area").classList.remove("hidden");
+          setTimeout(function () { $("setup-code").focus(); }, 60);
+        } else {
+          $("nopin-area").innerHTML = '<div class="notice"><b>' + esc(s.name) + ' さん</b>のPINはまだ設定されていません。<br />お手数ですが、管理者にPINの設定を依頼してください。設定が終わると、ここから入れるようになります。</div>';
+          $("nopin-area").classList.remove("hidden");
+        }
+      }
+      function backToPicker() {
+        selectedStaff = null;
+        $("pin-area").classList.add("hidden");
+        $("setup-area").classList.add("hidden");
+        $("nopin-area").classList.add("hidden");
+      }
+      $("pin-back").addEventListener("click", backToPicker);
+      $("setup-back").addEventListener("click", backToPicker);
+
+      $("pin-form").addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        if (!selectedStaff) return;
+        var pin = $("pin-input").value.trim();
+        $("pin-error").innerHTML = "";
+        if (!validPin(pin)) { errBox($("pin-error"), new Error("PINは4〜8桁の数字で入力してください。")); return; }
+        $("pin-submit").disabled = true;
+        rpc("verify_pin", { p_staff_id: selectedStaff.id, p_pin: pin }).then(function (ok) {
+          $("pin-submit").disabled = false;
+          if (ok === true) {
+            if (selectedStaff.role === "admin") adminPin = pin;
+            enterApp(selectedStaff);
+          } else {
+            errBox($("pin-error"), new Error("PINが違います。もう一度確認してください。"));
+          }
+        }).catch(function (e) { $("pin-submit").disabled = false; errBox($("pin-error"), e); });
+      });
+
+      $("setup-form").addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        if (!selectedStaff) return;
+        var code = $("setup-code").value.trim();
+        var pin = $("setup-pin").value.trim();
+        var pin2 = $("setup-pin2").value.trim();
+        $("setup-error").innerHTML = "";
+        if (!code) { errBox($("setup-error"), new Error("初期設定コードを入力してください。")); return; }
+        if (!validPin(pin)) { errBox($("setup-error"), new Error("PINは4〜8桁の数字で設定してください。")); return; }
+        if (pin !== pin2) { errBox($("setup-error"), new Error("確認用のPINが一致しません。")); return; }
+        $("setup-submit").disabled = true;
+        rpc("claim_admin_pin", { p_staff_id: selectedStaff.id, p_setup_code: code, p_new_pin: pin }).then(function (ok) {
+          $("setup-submit").disabled = false;
+          if (ok === true) {
+            adminPin = pin;
+            selectedStaff.has_pin = true;
+            toast("PINを設定しました");
+            enterApp(selectedStaff);
+          } else {
+            errBox($("setup-error"), new Error("初期設定コードが違うか、すでに設定済みです。管理者に確認してください。"));
+          }
+        }).catch(function (e) { $("setup-submit").disabled = false; errBox($("setup-error"), e); });
+      });
+
+      function enterApp(s) {
+        me = { id: s.id, name: s.name, role: s.role, has_pin: true };
+        try { localStorage.setItem(LS_KEY, String(s.id)); } catch (e) {}
+        loadSettings().catch(function () {});
+        showHome();
+      }
+      function logout() {
+        me = null; adminPin = null; selectedStaff = null;
+        try { localStorage.removeItem(LS_KEY); } catch (e) {}
+        backToPicker();
+        loadPicker().catch(function () {});
+        showOnly("view-login");
+      }
+      $("switch-btn").addEventListener("click", logout);
+
+      /* ============ ホーム ============ */
+      var HOME_ITEMS = [
+        { key: "videos",    label: "教育動画",       icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M10 9.3v5.4l4.8-2.7z" fill="currentColor" stroke="none"/></svg>' },
+        { key: "calendar",  label: "共有カレンダー", icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>' },
+        { key: "talk",      label: "連絡・トーク",   icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.4 0-2.8-.34-4-.97L3 20l1-5.4A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.2 10.6h7.6M8.2 13.6h4.6"/></svg>' },
+        { key: "initiative",label: "今月の取り組み", icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4.5c4-2 7 2 14 .5v9c-7 1.5-10-2.5-14-.5"/></svg>' },
+        { key: "recipes",   label: "カラーレシピ",   icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2s6.4 6.6 6.4 11a6.4 6.4 0 1 1-12.8 0c0-4.4 6.4-11 6.4-11z"/><path d="M9.4 14.2a2.8 2.8 0 0 0 2 3.3"/></svg>' },
+        { key: "board",     label: "店舗改善掲示板", icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4.5V3h6v1.5M9 10h6M9 13.5h6M9 17h3.5"/></svg>' },
+        { key: "news",      label: "BEAUTY NEWS",   icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H19v13.5a2 2 0 0 1-2 2H5.5A1.5 1.5 0 0 1 4 18z"/><path d="M4 18a2 2 0 0 1-2-2V8"/><path d="M7.5 8h8M7.5 11.5h8M7.5 15h5"/></svg>' },
+        { key: "staff",     label: "スタッフ管理",   icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.5" r="3.4"/><path d="M3.2 19.6c.7-3 3-4.6 5.8-4.6s5.1 1.6 5.8 4.6"/><path d="M16 5.4a3.4 3.4 0 0 1 0 6.3M17.8 15.3c1.7.7 2.7 2 3 4.3"/></svg>' }
+      ];
+      function buildHomeGrid() {
+        var grid = $("home-grid");
+        grid.innerHTML = "";
+        HOME_ITEMS.forEach(function (item) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.innerHTML = '<span class="ic">' + item.icon + '</span><span>' + esc(item.label) + "</span>";
+          b.addEventListener("click", function () { openSection(item.key); });
+          grid.appendChild(b);
+        });
+      }
+      function showHome() {
+        if (!me) { showOnly("view-login"); return; }
+        $("home-who").textContent = me.name + " さん（" + (me.role === "admin" ? "管理者" : "スタッフ") + "）でログイン中";
+        $("gear-btn").classList.toggle("hidden", !isAdmin());
+        showOnly("view-home");
+      }
+      $("gear-btn").addEventListener("click", function () { openSection("settings"); });
+      $("pinchange-btn").addEventListener("click", function () { openSection("pinchange"); });
+
+      function openSection(key) {
+        if (key === "videos") openPage("教育動画", renderVideos);
+        else if (key === "calendar") openPage("共有カレンダー", renderCalendar);
+        else if (key === "talk") openPage("連絡・トーク", renderTalk);
+        else if (key === "initiative") openPage("今月の取り組み", renderInitiative);
+        else if (key === "recipes") openPage("カラーレシピ", renderRecipes);
+        else if (key === "board") openPage("店舗改善掲示板", renderBoard);
+        else if (key === "news") openPage("BEAUTY NEWS", renderNews);
+        else if (key === "staff") openPage("スタッフ管理", renderStaff);
+        else if (key === "settings") openPage("管理者設定", renderSettings);
+        else if (key === "pinchange") openPage("PINを変更", renderPinChange);
+      }
+
+      /* ============ ① 教育動画 ============ */
+      var videos = [];
+      var videoFilter = "all"; // all | ジャンル名 | __none
+      var videoFormGenre = null;
+      var editingVideoId = null;
+
+      function renderVideos(body) {
+        sb("videos?select=*&order=sort_order.asc,id.asc").then(function (rows) {
+          videos = rows || [];
+          drawVideos(body);
+        }).catch(function (e) { body.innerHTML = ""; errBox(body, e); });
+      }
+      function drawVideos(body) {
+        var html = '<div class="chips" id="video-chips">';
+        html += '<button type="button" class="chip' + (videoFilter === "all" ? " on" : "") + '" data-f="all">すべて</button>';
+        GENRES.forEach(function (g) {
+          html += '<button type="button" class="chip' + (videoFilter === g.name ? " on" : "") + '" data-f="' + esc(g.name) + '" ' + genreStyleAttr(g) + '><span class="dot"></span>' + esc(g.name) + "</button>";
+        });
+        html += '<button type="button" class="chip' + (videoFilter === "__none" ? " on" : "") + '" data-f="__none" style="--chip:#b0a894">ジャンル未設定</button>';
+        html += "</div>";
+
+        if (isAdmin()) {
+          html += '<div class="card composer"><p style="margin:0 0 2px; font-weight:700;" id="video-form-title">動画を追加</p>' +
+            '<label class="flabel" for="v-title">タイトル</label><input id="v-title" type="text" placeholder="動画のタイトル" />' +
+            '<label class="flabel" for="v-url">YouTubeのURL</label><input id="v-url" type="url" inputmode="url" placeholder="https://www.youtube.com/watch?v=…" />' +
+            '<label class="flabel">ジャンル</label><div class="genre-pick" id="v-genre-pick"></div>' +
+            '<div id="video-form-error"></div>' +
+            '<div class="btnrow"><button type="button" class="btn" id="v-save">追加する</button>' +
+            '<button type="button" class="btn plain hidden" id="v-cancel">編集をやめる</button></div></div>';
+        }
+
+        var list = videos.filter(function (v) {
+          if (videoFilter === "all") return true;
+          if (videoFilter === "__none") return !v.genre;
+          return v.genre === videoFilter;
+        });
+        html += '<div id="video-list">';
+        if (!list.length) {
+          html += '<div class="empty">' + (videos.length ? "このジャンルの動画はまだありません。" : "動画はまだ登録されていません。") + "</div>";
+        }
+        list.forEach(function (v) {
+          var idx = videos.indexOf(v);
+          html += '<div class="card video-card">' +
+            '<a class="thumb" href="' + esc(v.youtube_url || "#") + '" target="_blank" rel="noopener">' +
+            (v.youtube_id ? '<img src="https://i.ytimg.com/vi/' + esc(v.youtube_id) + '/hqdefault.jpg" alt="" loading="lazy" />' : "") +
+            '<span class="play"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span></span></a>' +
+            '<div class="meta"><p class="vtitle">' + esc(v.title) + "</p>" + genreBadge(v.genre);
+          if (isAdmin()) {
+            html += '<div class="btnrow">' +
+              '<button type="button" class="btn plain small" data-act="edit" data-id="' + v.id + '">編集</button>' +
+              '<button type="button" class="btn plain small" data-act="up" data-id="' + v.id + '"' + (idx === 0 ? " disabled" : "") + ">↑ 上へ</button>" +
+              '<button type="button" class="btn plain small" data-act="down" data-id="' + v.id + '"' + (idx === videos.length - 1 ? " disabled" : "") + ">↓ 下へ</button>" +
+              '<button type="button" class="btn plain small" data-act="del" data-id="' + v.id + '" style="color:var(--danger);">削除</button></div>';
+          }
+          html += "</div></div>";
+        });
+        html += "</div>";
+        body.innerHTML = html;
+
+        body.querySelectorAll("#video-chips .chip").forEach(function (c) {
+          c.addEventListener("click", function () { videoFilter = c.getAttribute("data-f"); drawVideos(body); });
+        });
+        if (isAdmin()) {
+          drawGenrePick(body);
+          $("v-save").addEventListener("click", function () { saveVideo(body); });
+          $("v-cancel").addEventListener("click", function () { resetVideoForm(body); });
+        }
+        body.querySelectorAll("[data-act]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var id = Number(btn.getAttribute("data-id"));
+            var act = btn.getAttribute("data-act");
+            if (act === "edit") startEditVideo(body, id);
+            else if (act === "del") deleteVideo(body, id);
+            else if (act === "up") moveVideo(body, id, -1);
+            else if (act === "down") moveVideo(body, id, 1);
+          });
+        });
+      }
+      function drawGenrePick(body) {
+        var pick = body.querySelector("#v-genre-pick");
+        if (!pick) return;
+        var html = "";
+        GENRES.forEach(function (g) {
+          html += '<button type="button" data-g="' + esc(g.name) + '" class="' + (videoFormGenre === g.name ? "on" : "") + '" ' + genreStyleAttr(g) + '><span class="dot"></span>' + esc(g.name) + "</button>";
+        });
+        html += '<button type="button" data-g="" class="' + (videoFormGenre === null ? "on" : "") + '">未設定</button>';
+        pick.innerHTML = html;
+        pick.querySelectorAll("button").forEach(function (b) {
+          b.addEventListener("click", function () {
+            var g = b.getAttribute("data-g");
+            videoFormGenre = g === "" ? null : g;
+            drawGenrePick(body);
+          });
+        });
+      }
+      function resetVideoForm(body) {
+        editingVideoId = null; videoFormGenre = null;
+        $("v-title").value = ""; $("v-url").value = "";
+        $("video-form-title").textContent = "動画を追加";
+        $("v-save").textContent = "追加する";
+        $("v-cancel").classList.add("hidden");
+        $("video-form-error").innerHTML = "";
+        drawGenrePick(body);
+      }
+      function startEditVideo(body, id) {
+        var v = videos.find(function (x) { return x.id === id; });
+        if (!v) return;
+        editingVideoId = id; videoFormGenre = v.genre || null;
+        $("v-title").value = v.title || "";
+        $("v-url").value = v.youtube_url || "";
+        $("video-form-title").textContent = "動画を編集";
+        $("v-save").textContent = "保存する";
+        $("v-cancel").classList.remove("hidden");
+        drawGenrePick(body);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      function saveVideo(body) {
+        var title = $("v-title").value.trim();
+        var url = $("v-url").value.trim();
+        var errEl = $("video-form-error");
+        errEl.innerHTML = "";
+        if (!title) { errBox(errEl, new Error("タイトルを入力してください。")); return; }
+        var yid = youtubeId(url);
+        if (!yid) { errBox(errEl, new Error("YouTubeのURLを確認してください（watch?v= / youtu.be / shorts の形式に対応しています）。")); return; }
+        var payload = { title: title, youtube_url: url, youtube_id: yid, genre: videoFormGenre };
+        var p;
+        if (editingVideoId) {
+          p = dbUpdate("videos", "id=eq." + editingVideoId, payload);
+        } else {
+          var maxOrder = videos.reduce(function (m, v) { return Math.max(m, v.sort_order || 0); }, 0);
+          payload.sort_order = maxOrder + 1;
+          p = dbInsert("videos", payload);
+        }
+        p.then(function () {
+          toast(editingVideoId ? "動画を更新しました" : "動画を追加しました");
+          editingVideoId = null; videoFormGenre = null;
+          renderVideos(body);
+        }).catch(function (e) { errBox(errEl, e); });
+      }
+      function deleteVideo(body, id) {
+        var v = videos.find(function (x) { return x.id === id; });
+        askConfirm("「" + (v ? v.title : "") + "」を削除しますか？", "削除する").then(function (ok) {
+          if (!ok) return;
+          dbDelete("videos", "id=eq." + id).then(function () { toast("削除しました"); renderVideos(body); })
+            .catch(function (e) { errBox(body, e); });
+        });
+      }
+      function moveVideo(body, id, dir) {
+        var idx = videos.findIndex(function (x) { return x.id === id; });
+        var j = idx + dir;
+        if (idx < 0 || j < 0 || j >= videos.length) return;
+        var a = videos[idx], b = videos[j];
+        var ao = a.sort_order, bo = b.sort_order;
+        if (ao === bo) { bo = ao + dir; }
+        dbUpdate("videos", "id=eq." + a.id, { sort_order: bo }).then(function () {
+          return dbUpdate("videos", "id=eq." + b.id, { sort_order: ao });
+        }).then(function () { renderVideos(body); })
+          .catch(function (e) { errBox(body, e); });
+      }
+
+      /* ============ ② 共有カレンダー ============ */
+      var calYear, calMonth, calSelected = null, events = [], editingEventId = null;
+      function todayStr() {
+        var d = new Date();
+        return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+      }
+      function renderCalendar(body) {
+        var now = new Date();
+        if (!calYear) { calYear = now.getFullYear(); calMonth = now.getMonth(); }
+        if (!calSelected) calSelected = todayStr();
+        sb("events?select=*&order=date.asc,created_at.asc").then(function (rows) {
+          events = rows || [];
+          drawCalendar(body);
+        }).catch(function (e) { body.innerHTML = ""; errBox(body, e); });
+      }
+      function drawCalendar(body) {
+        var first = new Date(calYear, calMonth, 1);
+        var startDay = first.getDay();
+        var daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+        var daysPrev = new Date(calYear, calMonth, 0).getDate();
+        var byDate = {};
+        events.forEach(function (e) { (byDate[e.date] = byDate[e.date] || []).push(e); });
+        var today = todayStr();
+        var cells = "";
+        var totalCells = Math.ceil((startDay + daysInMonth) / 7) * 7;
+        for (var i = 0; i < totalCells; i++) {
+          var dayNum, dateStr, dim = false;
+          if (i < startDay) { dayNum = daysPrev - startDay + 1 + i; dim = true; dateStr = ""; }
+          else if (i >= startDay + daysInMonth) { dayNum = i - startDay - daysInMonth + 1; dim = true; dateStr = ""; }
+          else {
+            dayNum = i - startDay + 1;
+            dateStr = calYear + "-" + String(calMonth + 1).padStart(2, "0") + "-" + String(dayNum).padStart(2, "0");
+          }
+          var cls = "cal-day" + (dim ? " dim" : "") + (dateStr === today ? " today" : "") + (dateStr === calSelected ? " sel" : "");
+          var dots = "";
+          if (dateStr && byDate[dateStr]) {
+            dots = '<span class="dots">' + byDate[dateStr].slice(0, 3).map(function () { return "<i></i>"; }).join("") + "</span>";
+          } else { dots = '<span class="dots"></span>'; }
+          cells += '<td><button type="button" class="' + cls + '" data-date="' + dateStr + '"' + (dim ? " disabled" : "") + ">" + dayNum + dots + "</button></td>";
+          if (i % 7 === 6) cells += "</tr><tr>";
+        }
+        var html = '<div class="card" style="padding:14px 10px 10px;">' +
+          '<div class="cal-head"><button type="button" id="cal-prev" aria-label="前の月">‹</button>' +
+          '<span class="ym">' + calYear + "年 " + (calMonth + 1) + '月</span>' +
+          '<button type="button" id="cal-next" aria-label="次の月">›</button></div>' +
+          '<table class="cal"><tr><th class="sun">日</th><th>月</th><th>火</th><th>水</th><th>木</th><th>金</th><th class="sat">土</th></tr><tr>' + cells + "</tr></table></div>";
+
+        var dayEvents = byDate[calSelected] || [];
+        html += '<h3 class="secttl">' + fmtDate(calSelected) + "の予定</h3>";
+        if (!dayEvents.length) html += '<div class="empty">この日の予定はまだありません。</div>';
+        dayEvents.forEach(function (e) {
+          html += '<div class="card post"><div class="phead"><span class="pauthor">' + esc(e.title) + '</span><span class="ptime">' + esc(e.author_name || "") + "</span></div>" +
+            (e.note ? '<p class="pbody">' + esc(e.note) + "</p>" : "");
+          if (canModify(e.author_id)) {
+            html += '<div class="pactions"><button type="button" class="mini-btn" data-eedit="' + e.id + '">編集</button><button type="button" class="mini-btn danger" data-edel="' + e.id + '">削除</button></div>';
+          }
+          html += "</div>";
+        });
+
+        html += '<div class="card composer section-gap"><p style="margin:0 0 2px; font-weight:700;" id="ev-form-title">' + (editingEventId ? "予定を編集" : "予定を追加") + "</p>" +
+          '<label class="flabel" for="ev-date">日付</label><input id="ev-date" type="date" value="' + esc(calSelected) + '" />' +
+          '<label class="flabel" for="ev-title">タイトル</label><input id="ev-title" type="text" placeholder="例：全体ミーティング" />' +
+          '<label class="flabel" for="ev-note">メモ（任意）</label><textarea id="ev-note" style="min-height:3.5em;" placeholder="時間や場所など"></textarea>' +
+          '<div id="ev-error"></div>' +
+          '<div class="btnrow"><button type="button" class="btn" id="ev-save">' + (editingEventId ? "保存する" : "追加する") + "</button>" +
+          (editingEventId ? '<button type="button" class="btn plain" id="ev-cancel">編集をやめる</button>' : "") + "</div></div>";
+
+        body.innerHTML = html;
+
+        $("cal-prev").addEventListener("click", function () { calMonth--; if (calMonth < 0) { calMonth = 11; calYear--; } drawCalendar(body); });
+        $("cal-next").addEventListener("click", function () { calMonth++; if (calMonth > 11) { calMonth = 0; calYear++; } drawCalendar(body); });
+        body.querySelectorAll(".cal-day[data-date]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            var d = b.getAttribute("data-date");
+            if (!d) return;
+            calSelected = d; editingEventId = null;
+            drawCalendar(body);
+          });
+        });
+        body.querySelectorAll("[data-eedit]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            var e = events.find(function (x) { return x.id === Number(b.getAttribute("data-eedit")); });
+            if (!e) return;
+            editingEventId = e.id;
+            drawCalendar(body);
+            $("ev-date").value = e.date;
+            $("ev-title").value = e.title || "";
+            $("ev-note").value = e.note || "";
+            $("ev-title").focus();
+          });
+        });
+        body.querySelectorAll("[data-edel]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            var id = Number(b.getAttribute("data-edel"));
+            var e = events.find(function (x) { return x.id === id; });
+            askConfirm("予定「" + (e ? e.title : "") + "」を削除しますか？", "削除する").then(function (ok) {
+              if (!ok) return;
+              dbDelete("events", "id=eq." + id).then(function () { toast("削除しました"); editingEventId = null; renderCalendar(body); })
+                .catch(function (err) { errBox(body, err); });
+            });
+          });
+        });
+        var cancelBtn = $("ev-cancel");
+        if (cancelBtn) cancelBtn.addEventListener("click", function () { editingEventId = null; drawCalendar(body); });
+        $("ev-save").addEventListener("click", function () {
+          var date = $("ev-date").value;
+          var title = $("ev-title").value.trim();
+          var note = $("ev-note").value.trim();
+          var errEl = $("ev-error");
+          errEl.innerHTML = "";
+          if (!date) { errBox(errEl, new Error("日付を選んでください。")); return; }
+          if (!title) { errBox(errEl, new Error("タイトルを入力してください。")); return; }
+          var p;
+          if (editingEventId) {
+            p = dbUpdate("events", "id=eq." + editingEventId, { date: date, title: title, note: note || null });
+          } else {
+            p = dbInsert("events", { date: date, title: title, note: note || null, author_id: me.id, author_name: me.name });
+          }
+          p.then(function () {
+            toast(editingEventId ? "予定を更新しました" : "予定を追加しました");
+            editingEventId = null;
+            calSelected = date;
+            var dp = date.split("-");
+            calYear = Number(dp[0]); calMonth = Number(dp[1]) - 1;
+            renderCalendar(body);
+          }).catch(function (e) { errBox(errEl, e); });
+        });
+      }
+
+      /* ============ ③ 連絡・トーク / ⑥ 店舗改善掲示板（共通） ============ */
+      function makeThread(cfg) {
+        var posts = [], children = [];
+        function load(body) {
+          Promise.all([
+            sb(cfg.postTable + "?select=*&order=created_at.desc"),
+            sb(cfg.childTable + "?select=*&order=created_at.asc")
+          ]).then(function (r) {
+            posts = r[0] || []; children = r[1] || [];
+            draw(body);
+          }).catch(function (e) { body.innerHTML = ""; errBox(body, e); });
+        }
+        function childOf(pid) { return children.filter(function (c) { return c.post_id === pid; }); }
+        function draw(body) {
+          var html = '<div class="card composer"><label class="flabel" for="tp-body" style="margin-top:0;">' + esc(cfg.composerLabel) + "</label>" +
+            '<textarea id="tp-body" placeholder="' + esc(cfg.composerPh) + '"></textarea>' +
+            '<div id="tp-error"></div><div class="btnrow"><button type="button" class="btn" id="tp-post">' + esc(cfg.postBtn) + "</button></div></div>";
+          if (!posts.length) html += '<div class="empty">' + esc(cfg.emptyText) + "</div>";
+          posts.forEach(function (p) {
+            html += '<div class="card post" data-post="' + p.id + '"><div class="phead"><span class="pauthor">' + esc(p.author_name) + '</span><span class="ptime">' + fmtDateTime(p.created_at) + "</span></div>" +
+              '<div class="pbody" data-body="' + p.id + '">' + esc(p.body) + "</div>";
+            if (canModify(p.author_id)) {
+              html += '<div class="pactions"><button type="button" class="mini-btn" data-pedit="' + p.id + '">編集</button><button type="button" class="mini-btn danger" data-pdel="' + p.id + '">削除</button></div>';
+            }
+            var kids = childOf(p.id);
+            if (kids.length) {
+              html += '<div class="replies">';
+              kids.forEach(function (c) {
+                html += '<div class="reply"><span class="rauthor">' + esc(c.author_name) + '</span><span class="ptime">' + fmtDateTime(c.created_at) + '</span><div class="rbody" data-cbody="' + c.id + '">' + esc(c.body) + "</div>";
+                if (canModify(c.author_id)) {
+                  html += '<div><button type="button" class="mini-btn" data-cedit="' + c.id + '">編集</button><button type="button" class="mini-btn danger" data-cdel="' + c.id + '">削除</button></div>';
+                }
+                html += "</div>";
+              });
+              html += "</div>";
+            }
+            html += '<form class="reply-form" data-replyform="' + p.id + '"><input type="text" placeholder="' + esc(cfg.replyPh) + '" aria-label="返信" /><button type="submit" class="btn plain small">返信</button></form>';
+            html += "</div>";
+          });
+          body.innerHTML = html;
+
+          $("tp-post").addEventListener("click", function () {
+            var text = $("tp-body").value.trim();
+            var errEl = $("tp-error");
+            errEl.innerHTML = "";
+            if (!text) { errBox(errEl, new Error("内容を入力してください。")); return; }
+            dbInsert(cfg.postTable, { body: text, author_id: me.id, author_name: me.name })
+              .then(function () { toast("投稿しました"); load(body); })
+              .catch(function (e) { errBox(errEl, e); });
+          });
+          body.querySelectorAll("[data-replyform]").forEach(function (f) {
+            f.addEventListener("submit", function (ev) {
+              ev.preventDefault();
+              var pid = Number(f.getAttribute("data-replyform"));
+              var input = f.querySelector("input");
+              var text = input.value.trim();
+              if (!text) return;
+              dbInsert(cfg.childTable, { post_id: pid, body: text, author_id: me.id, author_name: me.name })
+                .then(function () { load(body); })
+                .catch(function (e) { errBox(body, e); });
+            });
+          });
+          body.querySelectorAll("[data-pedit]").forEach(function (b) {
+            b.addEventListener("click", function () { inlineEdit(body, "post", Number(b.getAttribute("data-pedit"))); });
+          });
+          body.querySelectorAll("[data-cedit]").forEach(function (b) {
+            b.addEventListener("click", function () { inlineEdit(body, "child", Number(b.getAttribute("data-cedit"))); });
+          });
+          body.querySelectorAll("[data-pdel]").forEach(function (b) {
+            b.addEventListener("click", function () {
+              var id = Number(b.getAttribute("data-pdel"));
+              askConfirm("この投稿を削除しますか？（返信も一緒に削除されます）", "削除する").then(function (ok) {
+                if (!ok) return;
+                dbDelete(cfg.postTable, "id=eq." + id).then(function () { toast("削除しました"); load(body); })
+                  .catch(function (e) { errBox(body, e); });
+              });
+            });
+          });
+          body.querySelectorAll("[data-cdel]").forEach(function (b) {
+            b.addEventListener("click", function () {
+              var id = Number(b.getAttribute("data-cdel"));
+              askConfirm("この返信を削除しますか？", "削除する").then(function (ok) {
+                if (!ok) return;
+                dbDelete(cfg.childTable, "id=eq." + id).then(function () { toast("削除しました"); load(body); })
+                  .catch(function (e) { errBox(body, e); });
+              });
+            });
+          });
+        }
+        function inlineEdit(body, kind, id) {
+          var table = kind === "post" ? cfg.postTable : cfg.childTable;
+          var src = kind === "post" ? posts.find(function (x) { return x.id === id; }) : children.find(function (x) { return x.id === id; });
+          var cell = body.querySelector(kind === "post" ? '[data-body="' + id + '"]' : '[data-cbody="' + id + '"]');
+          if (!src || !cell) return;
+          var old = cell.innerHTML;
+          cell.innerHTML = '<textarea style="min-height:4em;">' + esc(src.body) + '</textarea><div class="btnrow"><button type="button" class="btn small" data-save>保存</button><button type="button" class="btn plain small" data-cancel>キャンセル</button></div>';
+          var ta = cell.querySelector("textarea");
+          ta.focus();
+          cell.querySelector("[data-cancel]").addEventListener("click", function () { cell.innerHTML = old; });
+          cell.querySelector("[data-save]").addEventListener("click", function () {
+            var text = ta.value.trim();
+            if (!text) return;
+            dbUpdate(table, "id=eq." + id, { body: text }).then(function () { toast("更新しました"); load(body); })
+              .catch(function (e) { errBox(body, e); });
+          });
+        }
+        return load;
+      }
+      var renderTalk = makeThread({
+        postTable: "talk_posts", childTable: "talk_replies",
+        composerLabel: "みんなへの連絡", composerPh: "連絡事項や共有したいことを書いてください",
+        postBtn: "投稿する", replyPh: "返信を書く", emptyText: "まだ投稿がありません。最初の連絡を投稿してみましょう。"
+      });
+      var renderBoard = makeThread({
+        postTable: "board_posts", childTable: "board_comments",
+        composerLabel: "改善のアイデア・気づき", composerPh: "お店をよくするための提案や気づきを書いてください",
+        postBtn: "投稿する", replyPh: "コメントを書く", emptyText: "まだ投稿がありません。改善アイデアをお待ちしています。"
+      });
+
+      /* ============ ④ 今月の取り組み ============ */
+      function renderInitiative(body) {
+        loadSettings().then(function () { drawInitiative(body); })
+          .catch(function (e) { body.innerHTML = ""; errBox(body, e); });
+      }
+      function drawInitiative(body) {
+        var html = '<div class="card">';
+        if (appSettings.initiative_title) html += '<p class="initiative-title">' + esc(appSettings.initiative_title) + "</p>";
+        if (appSettings.initiative_body) html += '<div class="initiative-body">' + esc(appSettings.initiative_body) + "</div>";
+        if (!appSettings.initiative_title && !appSettings.initiative_body) html += '<div class="empty">今月の取り組みはまだ設定されていません。</div>';
+        html += "</div>";
+        if (isAdmin()) {
+          html += '<div class="card composer section-gap"><p style="margin:0 0 2px; font-weight:700;">取り組みを編集（管理者）</p>' +
+            '<label class="flabel" for="ini-title">タイトル</label><input id="ini-title" type="text" value="' + esc(appSettings.initiative_title || "") + '" placeholder="例：カウンセリング力アップ月間" />' +
+            '<label class="flabel" for="ini-body">内容</label><textarea id="ini-body" placeholder="今月みんなで取り組む内容を書いてください">' + esc(appSettings.initiative_body || "") + "</textarea>" +
+            '<div id="ini-error"></div><div class="btnrow"><button type="button" class="btn" id="ini-save">保存する</button></div></div>';
+        }
+        body.innerHTML = html;
+        if (isAdmin()) {
+          $("ini-save").addEventListener("click", function () {
+            var t = $("ini-title").value.trim();
+            var b = $("ini-body").value.trim();
+            dbUpdate("settings", "id=eq.1", { initiative_title: t, initiative_body: b }).then(function () {
+              appSettings.initiative_title = t; appSettings.initiative_body = b;
+              toast("保存しました"); drawInitiative(body);
+            }).catch(function (e) { errBox($("ini-error"), e); });
+          });
+        }
+      }
+
+      /* ============ ⑤ カラーレシピ ============ */
+      var recipes = [], recipeQuery = "", editingRecipeId = null;
+      function renderRecipes(body) {
+        sb("recipes?select=*&order=created_at.desc").then(function (rows) {
+          recipes = rows || [];
+          drawRecipes(body);
+        }).catch(function (e) { body.innerHTML = ""; errBox(body, e); });
+      }
+      function drawRecipes(body) {
+        var html = '<input id="recipe-search" type="search" placeholder="カラー名・薬剤名で検索" value="' + esc(recipeQuery) + '" style="margin-bottom:14px;" />';
+        html += '<div class="card composer"><p style="margin:0 0 2px; font-weight:700;" id="r-form-title">' + (editingRecipeId ? "レシピを編集" : "レシピを登録") + "</p>" +
+          '<label class="flabel" for="r-color">カラー名</label><input id="r-color" type="text" placeholder="例：ミルクティーベージュ" />' +
+          '<label class="flabel" for="r-products">薬剤名</label><input id="r-products" type="text" placeholder="例：アディクシー サファイア／ペールライン…" />' +
+          '<label class="flabel" for="r-recipe">レシピ（作り方）</label><textarea id="r-recipe" style="min-height:4em;" placeholder="使用薬剤と量、手順など"></textarea>' +
+          '<label class="flabel" for="r-ratio">配合比</label><input id="r-ratio" type="text" placeholder="例：1：1（OX 6%）" />' +
+          '<label class="flabel" for="r-note">メモ</label><textarea id="r-note" style="min-height:3em;" placeholder="放置時間、注意点など"></textarea>' +
+          '<div id="r-error"></div><div class="btnrow"><button type="button" class="btn" id="r-save">' + (editingRecipeId ? "保存する" : "登録する") + "</button>" +
+          (editingRecipeId ? '<button type="button" class="btn plain" id="r-cancel">編集をやめる</button>' : "") + "</div></div>";
+
+        var q = recipeQuery.trim().toLowerCase();
+        var list = recipes.filter(function (r) {
+          if (!q) return true;
+          return (r.color_name || "").toLowerCase().indexOf(q) >= 0 || (r.products || "").toLowerCase().indexOf(q) >= 0;
+        });
+        html += '<div id="recipe-list">';
+        if (!list.length) html += '<div class="empty">' + (recipes.length ? "検索に合うレシピがありません。" : "レシピはまだ登録されていません。") + "</div>";
+        list.forEach(function (r) {
+          html += '<div class="card listcard"><h3>' + esc(r.color_name) + "</h3>" +
+            '<p class="faint" style="margin:0;">' + esc(r.author_name || "") + " ・ " + fmtDateTime(r.created_at) + "</p>";
+          if (r.products) html += '<div class="kv"><span class="k">薬剤</span><span class="v">' + esc(r.products) + "</span></div>";
+          if (r.recipe) html += '<div class="kv"><span class="k">レシピ</span><span class="v">' + esc(r.recipe) + "</span></div>";
+          if (r.ratio) html += '<div class="kv"><span class="k">配合比</span><span class="v">' + esc(r.ratio) + "</span></div>";
+          if (r.note) html += '<div class="kv"><span class="k">メモ</span><span class="v">' + esc(r.note) + "</span></div>";
+          if (canModify(r.author_id)) {
+            html += '<div class="pactions" style="margin-top:10px;"><button type="button" class="mini-btn" data-redit="' + r.id + '">編集</button><button type="button" class="mini-btn danger" data-rdel="' + r.id + '">削除</button></div>';
+          }
+          html += "</div>";
+        });
+        html += "</div>";
+        body.innerHTML = html;
+
+        var searchInput = $("recipe-search");
+        searchInput.addEventListener("input", function () {
+          recipeQuery = searchInput.value;
+          var q2 = recipeQuery.trim().toLowerCase();
+          body.querySelectorAll("#recipe-list .listcard, #recipe-list .empty").forEach(function () {});
+          // 簡易再描画（入力フォーカス維持のためリストだけ差し替え）
+          var keepFocus = document.activeElement === searchInput;
+          var pos = searchInput.selectionStart;
+          drawRecipes(body);
+          if (keepFocus) { var si = $("recipe-search"); si.focus(); try { si.setSelectionRange(pos, pos); } catch (e) {} }
+          void q2;
+        });
+        $("r-save").addEventListener("click", function () {
+          var payload = {
+            color_name: $("r-color").value.trim(),
+            products: $("r-products").value.trim() || null,
+            recipe: $("r-recipe").value.trim() || null,
+            ratio: $("r-ratio").value.trim() || null,
+            note: $("r-note").value.trim() || null
+          };
+          var errEl = $("r-error");
+          errEl.innerHTML = "";
+          if (!payload.color_name) { errBox(errEl, new Error("カラー名を入力してください。")); return; }
+          var p = editingRecipeId
+            ? dbUpdate("recipes", "id=eq." + editingRecipeId, payload)
+            : dbInsert("recipes", Object.assign(payload, { author_id: me.id, author_name: me.name }));
+          p.then(function () {
+            toast(editingRecipeId ? "レシピを更新しました" : "レシピを登録しました");
+            editingRecipeId = null;
+            renderRecipes(body);
+          }).catch(function (e) { errBox(errEl, e); });
+        });
+        var rc = $("r-cancel");
+        if (rc) rc.addEventListener("click", function () { editingRecipeId = null; drawRecipes(body); });
+        body.querySelectorAll("[data-redit]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            var r = recipes.find(function (x) { return x.id === Number(b.getAttribute("data-redit")); });
+            if (!r) return;
+            editingRecipeId = r.id;
+            drawRecipes(body);
+            $("r-color").value = r.color_name || "";
+            $("r-products").value = r.products || "";
+            $("r-recipe").value = r.recipe || "";
+            $("r-ratio").value = r.ratio || "";
+            $("r-note").value = r.note || "";
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          });
+        });
+        body.querySelectorAll("[data-rdel]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            var id = Number(b.getAttribute("data-rdel"));
+            var r = recipes.find(function (x) { return x.id === id; });
+            askConfirm("レシピ「" + (r ? r.color_name : "") + "」を削除しますか？", "削除する").then(function (ok) {
+              if (!ok) return;
+              dbDelete("recipes", "id=eq." + id).then(function () { toast("削除しました"); if (editingRecipeId === id) editingRecipeId = null; renderRecipes(body); })
+                .catch(function (e) { errBox(body, e); });
+            });
+          });
+        });
+      }
+
+      /* ============ ⑦ BEAUTY NEWS ============ */
+      function renderNews(body) {
+        sb("news?select=*&order=created_at.desc").then(function (rows) {
+          drawNews(body, rows || []);
+        }).catch(function (e) { body.innerHTML = ""; errBox(body, e); });
+      }
+      function drawNews(body, items) {
+        var html = "";
+        if (isAdmin()) {
+          html += '<div class="card composer"><p style="margin:0 0 2px; font-weight:700;">ニュースを追加（管理者）</p>' +
+            '<label class="flabel" for="n-title">タイトル</label><input id="n-title" type="text" />' +
+            '<label class="flabel" for="n-url">Instagramの投稿URL</label><input id="n-url" type="url" inputmode="url" placeholder="https://www.instagram.com/p/…" />' +
+            '<label class="flabel" for="n-desc">概要</label><textarea id="n-desc" style="min-height:3.5em;"></textarea>' +
+            '<label class="flabel" for="n-learn">学びのポイント</label><textarea id="n-learn" style="min-height:3.5em;"></textarea>' +
+            '<label class="flabel" for="n-handle">投稿者（アカウント）</label><input id="n-handle" type="text" placeholder="@account" />' +
+            '<label class="flabel" for="n-date">掲載日</label><input id="n-date" type="date" />' +
+            '<div id="n-error"></div><div class="btnrow"><button type="button" class="btn" id="n-save">追加する</button></div></div>';
+        }
+        if (!items.length) html += '<div class="empty">ニュースはまだありません。</div>';
+        items.forEach(function (n) {
+          html += '<div class="card listcard news-card"><h3>' + esc(n.title) + "</h3>" +
+            '<p class="faint" style="margin:0;">' + (n.author_handle ? esc(n.author_handle) + " ・ " : "") + (n.published_date ? fmtDate(n.published_date) : "") + "</p>";
+          if (n.description) html += '<div class="kv"><span class="v">' + esc(n.description) + "</span></div>";
+          if (n.learning_point) html += '<div class="kv"><span class="k">学び</span><span class="v">' + esc(n.learning_point) + "</span></div>";
+          html += '<div class="btnrow">';
+          if (n.instagram_url) html += '<a class="btn ghost small" href="' + esc(n.instagram_url) + '" target="_blank" rel="noopener">Instagramで見る</a>';
+          if (isAdmin()) html += '<button type="button" class="btn plain small" data-ndel="' + n.id + '" style="color:var(--danger);">削除</button>';
+          html += "</div></div>";
+        });
+        body.innerHTML = html;
+        if (isAdmin()) {
+          var dateInput = $("n-date");
+          if (dateInput && !dateInput.value) dateInput.value = todayStr();
+          $("n-save").addEventListener("click", function () {
+            var payload = {
+              title: $("n-title").value.trim(),
+              instagram_url: $("n-url").value.trim() || null,
+              description: $("n-desc").value.trim() || null,
+              learning_point: $("n-learn").value.trim() || null,
+              author_handle: $("n-handle").value.trim() || null,
+              published_date: $("n-date").value || null
+            };
+            var errEl = $("n-error");
+            errEl.innerHTML = "";
+            if (!payload.title) { errBox(errEl, new Error("タイトルを入力してください。")); return; }
+            dbInsert("news", payload).then(function () { toast("追加しました"); renderNews(body); })
+              .catch(function (e) { errBox(errEl, e); });
+          });
+          body.querySelectorAll("[data-ndel]").forEach(function (b) {
+            b.addEventListener("click", function () {
+              var id = Number(b.getAttribute("data-ndel"));
+              askConfirm("このニュースを削除しますか？", "削除する").then(function (ok) {
+                if (!ok) return;
+                dbDelete("news", "id=eq." + id).then(function () { toast("削除しました"); renderNews(body); })
+                  .catch(function (e) { errBox(body, e); });
+              });
+            });
+          });
+        }
+      }
+
+      /* ============ ⑧ スタッフ管理（管理者） ============ */
+      function adminPinFieldHtml() {
+        if (adminPin) return '<p class="muted" style="margin:0 0 4px;">管理者PIN：確認済み（このセッション中は再入力不要です）</p>';
+        return '<label class="flabel" for="apin">管理者PIN（操作の確認用）</label><input id="apin" type="password" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="あなたの管理者PIN" />';
+      }
+      function getAdminPin() {
+        if (adminPin) return adminPin;
+        var el = $("apin");
+        return el ? el.value.trim() : "";
+      }
+      function renderStaff(body) {
+        if (!isAdmin()) {
+          body.innerHTML = '<div class="card"><div class="empty">スタッフ管理は管理者だけが使えます。</div></div>';
+          return;
+        }
+        sb("staff_public?select=*&order=id.asc").then(function (rows) {
+          drawStaff(body, rows || []);
+        }).catch(function (e) { body.innerHTML = ""; errBox(body, e); });
+      }
+      function drawStaff(body, allStaff) {
+        var html = '<div class="card composer">' + adminPinFieldHtml() + '<div id="staff-error"></div></div>';
+        html += '<h3 class="secttl">スタッフ一覧</h3>';
+        allStaff.forEach(function (s) {
+          var active = s.status === "active";
+          html += '<div class="card listcard"><div class="staff-row"><span class="sname">' + esc(s.name) + "</span>" +
+            (s.role === "admin" ? '<span class="rolebadge admin">管理者</span>' : '<span class="rolebadge">スタッフ</span>') +
+            '<span class="statusbadge' + (active ? "" : " off") + '">' + (active ? "利用中" : "利用停止") + "</span>" +
+            '<span class="statusbadge">' + (s.has_pin ? "PIN設定済み" : "PIN未設定") + "</span></div>" +
+            '<div class="btnrow">' +
+            '<button type="button" class="btn plain small" data-sedit="' + s.id + '">編集</button>' +
+            '<button type="button" class="btn plain small" data-spin="' + s.id + '">PINを再設定</button>' +
+            (s.id === me.id ? "" : '<button type="button" class="btn plain small" data-sstatus="' + s.id + '" data-cur="' + esc(s.status) + '">' + (active ? "利用停止にする" : "利用を再開する") + "</button>") +
+            "</div>" +
+            '<div data-seditbox="' + s.id + '"></div><div data-spinbox="' + s.id + '"></div>' +
+            "</div>";
+        });
+        html += '<div class="card composer section-gap"><p style="margin:0 0 2px; font-weight:700;">スタッフを追加</p>' +
+          '<label class="flabel" for="ns-name">名前</label><input id="ns-name" type="text" placeholder="例：山田 花子" />' +
+          '<label class="flabel" for="ns-role">権限</label><select id="ns-role"><option value="member">スタッフ（一般）</option><option value="admin">管理者</option></select>' +
+          '<label class="flabel" for="ns-pin">ログイン用PIN（4〜8桁の数字・全員必須）</label><input id="ns-pin" type="text" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="本人が使うPINを設定してください" />' +
+          '<p class="muted">追加したら、このページのリンクと、そのスタッフ専用のPINを本人にだけ個別に伝えてください。PINは1人ずつ別の番号にしてください。</p>' +
+          '<div id="ns-error"></div><div class="btnrow"><button type="button" class="btn" id="ns-save">追加する</button></div></div>';
+        body.innerHTML = html;
+
+        var staffErr = function (e) { errBox($("staff-error"), e); window.scrollTo({ top: 0, behavior: "smooth" }); };
+
+        $("ns-save").addEventListener("click", function () {
+          var name = $("ns-name").value.trim();
+          var role = $("ns-role").value;
+          var pin = $("ns-pin").value.trim();
+          var apin = getAdminPin();
+          var errEl = $("ns-error");
+          errEl.innerHTML = "";
+          if (!apin) { errBox(errEl, new Error("管理者PINを入力してください（上の確認欄）。")); return; }
+          if (!name) { errBox(errEl, new Error("名前を入力してください。")); return; }
+          if (!validPin(pin)) { errBox(errEl, new Error("PINは4〜8桁の数字で設定してください（全員必須）。")); return; }
+          rpc("admin_add_staff", { p_admin_id: me.id, p_admin_pin: apin, p_name: name, p_role: role, p_new_pin: pin }).then(function (newId) {
+            if (newId == null) { errBox(errEl, new Error("追加できませんでした。管理者PINが違う可能性があります。")); return; }
+            adminPin = apin;
+            toast(name + " さんを追加しました");
+            renderStaff(body);
+          }).catch(function (e) { errBox(errEl, e); });
+        });
+
+        body.querySelectorAll("[data-sstatus]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            var id = Number(b.getAttribute("data-sstatus"));
+            var cur = b.getAttribute("data-cur");
+            var target = allStaff.find(function (x) { return x.id === id; });
+            if (!target) return;
+            var next = cur === "active" ? "suspended" : "active";
+            var apin = getAdminPin();
+            if (!apin) { staffErr(new Error("先に上の欄に管理者PINを入力してください。")); return; }
+            var msg = next === "suspended"
+              ? target.name + " さんを利用停止にしますか？\n（投稿やレシピは店舗に残ります）"
+              : target.name + " さんの利用を再開しますか？";
+            askConfirm(msg, next === "suspended" ? "利用停止にする" : "再開する").then(function (ok) {
+              if (!ok) return;
+              rpc("admin_update_staff", { p_admin_id: me.id, p_admin_pin: apin, p_target_id: id, p_name: target.name, p_role: target.role, p_status: next }).then(function (res) {
+                if (res !== true) { staffErr(new Error("変更できませんでした。管理者PINが違う可能性があります。")); return; }
+                adminPin = apin;
+                toast("変更しました");
+                renderStaff(body);
+              }).catch(staffErr);
+            });
+          });
+        });
+
+        body.querySelectorAll("[data-sedit]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            var id = Number(b.getAttribute("data-sedit"));
+            var target = allStaff.find(function (x) { return x.id === id; });
+            var box = body.querySelector('[data-seditbox="' + id + '"]');
+            if (!target || !box) return;
+            if (box.innerHTML) { box.innerHTML = ""; return; }
+            box.innerHTML = '<div style="margin-top:12px; border-top:1px solid var(--line-soft); padding-top:4px;">' +
+              '<label class="flabel" for="se-name-' + id + '">名前</label><input id="se-name-' + id + '" type="text" value="' + esc(target.name) + '" />' +
+              '<label class="flabel" for="se-role-' + id + '">権限</label><select id="se-role-' + id + '"><option value="member"' + (target.role === "member" ? " selected" : "") + '>スタッフ（一般）</option><option value="admin"' + (target.role === "admin" ? " selected" : "") + '>管理者</option></select>' +
+              '<div class="btnrow"><button type="button" class="btn small" data-sesave="' + id + '">保存する</button></div></div>';
+            box.querySelector("[data-sesave]").addEventListener("click", function () {
+              var apin = getAdminPin();
+              if (!apin) { staffErr(new Error("先に上の欄に管理者PINを入力してください。")); return; }
+              var name = $("se-name-" + id).value.trim();
+              var role = $("se-role-" + id).value;
+              if (!name) { staffErr(new Error("名前を入力してください。")); return; }
+              if (id === me.id && role !== "admin") { staffErr(new Error("自分自身の管理者権限は外せません。")); return; }
+              rpc("admin_update_staff", { p_admin_id: me.id, p_admin_pin: apin, p_target_id: id, p_name: name, p_role: role, p_status: target.status }).then(function (res) {
+                if (res !== true) { staffErr(new Error("変更できませんでした。管理者PINが違う可能性があります。")); return; }
+                adminPin = apin;
+                if (id === me.id) { me.name = name; }
+                toast("変更しました");
+                renderStaff(body);
+              }).catch(staffErr);
+            });
+          });
+        });
+
+        body.querySelectorAll("[data-spin]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            var id = Number(b.getAttribute("data-spin"));
+            var target = allStaff.find(function (x) { return x.id === id; });
+            var box = body.querySelector('[data-spinbox="' + id + '"]');
+            if (!target || !box) return;
+            if (box.innerHTML) { box.innerHTML = ""; return; }
+            box.innerHTML = '<div style="margin-top:12px; border-top:1px solid var(--line-soft); padding-top:4px;">' +
+              '<label class="flabel" for="sp-pin-' + id + '">' + esc(target.name) + ' さんの新しいPIN（4〜8桁）</label><input id="sp-pin-' + id + '" type="text" inputmode="numeric" autocomplete="off" maxlength="8" />' +
+              '<p class="muted">設定したら、新しいPINを本人にだけ個別に伝えてください。</p>' +
+              '<div class="btnrow"><button type="button" class="btn small" data-spsave="' + id + '">PINを設定する</button></div></div>';
+            box.querySelector("[data-spsave]").addEventListener("click", function () {
+              var apin = getAdminPin();
+              if (!apin) { staffErr(new Error("先に上の欄に管理者PINを入力してください。")); return; }
+              var newPin = $("sp-pin-" + id).value.trim();
+              if (!validPin(newPin)) { staffErr(new Error("PINは4〜8桁の数字で設定してください。")); return; }
+              rpc("admin_set_pin", { p_admin_id: me.id, p_admin_pin: apin, p_target_id: id, p_new_pin: newPin }).then(function (res) {
+                if (res !== true) { staffErr(new Error("設定できませんでした。管理者PINが違う可能性があります。")); return; }
+                adminPin = apin;
+                if (id === me.id) adminPin = newPin;
+                toast(target.name + " さんのPINを設定しました");
+                renderStaff(body);
+              }).catch(staffErr);
+            });
+          });
+        });
+      }
+
+      /* ============ 管理者設定（歯車） ============ */
+      function renderSettings(body) {
+        if (!isAdmin()) {
+          body.innerHTML = '<div class="card"><div class="empty">管理者設定は管理者だけが使えます。</div></div>';
+          return;
+        }
+        loadSettings().then(function () {
+          body.innerHTML = '<div class="card"><p style="margin:0 0 2px; font-weight:700;">店舗名</p>' +
+            '<label class="flabel" for="set-store">店舗名</label><input id="set-store" type="text" value="' + esc(appSettings.store_name || "") + '" />' +
+            '<div id="set-error"></div><div class="btnrow"><button type="button" class="btn" id="set-save">保存する</button></div></div>' +
+            '<div class="card section-gap"><p style="margin:0 0 6px; font-weight:700;">その他の設定</p>' +
+            '<p class="muted" style="margin:0 0 10px;">「今月の取り組み」の内容は、ホームの「今月の取り組み」画面から編集できます。動画・ニュース・スタッフの管理は、それぞれの画面で行います。</p>' +
+            '<div class="btnrow"><button type="button" class="btn plain" id="set-go-ini">今月の取り組みを編集</button><button type="button" class="btn plain" id="set-go-staff">スタッフ管理へ</button></div></div>';
+          $("set-save").addEventListener("click", function () {
+            var name = $("set-store").value.trim();
+            var errEl = $("set-error");
+            errEl.innerHTML = "";
+            if (!name) { errBox(errEl, new Error("店舗名を入力してください。")); return; }
+            dbUpdate("settings", "id=eq.1", { store_name: name }).then(function () {
+              appSettings.store_name = name;
+              $("home-store").textContent = name;
+              toast("店舗名を保存しました");
+            }).catch(function (e) { errBox(errEl, e); });
+          });
+          $("set-go-ini").addEventListener("click", function () { openSection("initiative"); });
+          $("set-go-staff").addEventListener("click", function () { openSection("staff"); });
+        }).catch(function (e) { body.innerHTML = ""; errBox(body, e); });
+      }
+
+      /* ============ PIN変更（自分） ============ */
+      function renderPinChange(body) {
+        body.innerHTML = '<div class="card"><p style="margin:0 0 2px; font-weight:700;">' + esc(me.name) + ' さんのPINを変更</p>' +
+          '<label class="flabel" for="pc-cur">現在のPIN</label><input id="pc-cur" type="password" inputmode="numeric" autocomplete="off" maxlength="8" />' +
+          '<label class="flabel" for="pc-new">新しいPIN（4〜8桁の数字）</label><input id="pc-new" type="password" inputmode="numeric" autocomplete="off" maxlength="8" />' +
+          '<label class="flabel" for="pc-new2">新しいPIN（確認）</label><input id="pc-new2" type="password" inputmode="numeric" autocomplete="off" maxlength="8" />' +
+          '<div id="pc-error"></div><div class="btnrow"><button type="button" class="btn" id="pc-save">変更する</button></div></div>';
+        $("pc-save").addEventListener("click", function () {
+          var cur = $("pc-cur").value.trim();
+          var nw = $("pc-new").value.trim();
+          var nw2 = $("pc-new2").value.trim();
+          var errEl = $("pc-error");
+          errEl.innerHTML = "";
+          if (!validPin(nw)) { errBox(errEl, new Error("新しいPINは4〜8桁の数字で設定してください。")); return; }
+          if (nw !== nw2) { errBox(errEl, new Error("確認用のPINが一致しません。")); return; }
+          rpc("self_set_pin", { p_staff_id: me.id, p_current_pin: cur, p_new_pin: nw }).then(function (ok) {
+            if (ok !== true) { errBox(errEl, new Error("変更できませんでした。現在のPINが違う可能性があります。")); return; }
+            if (isAdmin()) adminPin = nw;
+            toast("PINを変更しました");
+            showHome();
+          }).catch(function (e) { errBox(errEl, e); });
+        });
+      }
+
+      /* ============ 起動 ============ */
+      buildHomeGrid();
+      (function boot() {
+        var savedId = null;
+        try { savedId = localStorage.getItem(LS_KEY); } catch (e) {}
+        Promise.all([loadSettings().catch(function () {}), loadPicker().catch(function (e) { errBox($("login-error"), e); })])
+          .then(function () {
+            if (savedId) {
+              var s = staffCache.find(function (x) { return String(x.id) === String(savedId); });
+              if (s) {
+                me = { id: s.id, name: s.name, role: s.role, has_pin: s.has_pin };
+                showHome();
+                return;
+              }
+              try { localStorage.removeItem(LS_KEY); } catch (e) {}
+            }
+            showOnly("view-login");
+          });
+      })();
+    </script>
+  </body>
+</html>
