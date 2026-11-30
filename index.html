@@ -262,7 +262,7 @@
 
       /* ---------- posts / lists ---------- */
       .post { margin-bottom: 12px; }
-      .post .phead { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+      .post .phead { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
       .post .pauthor { font-weight: 700; font-size: 14px; }
       .post .ptime { font-size: 11.5px; color: var(--ink-faint); }
       .post .pbody { margin: 6px 0 0; white-space: pre-wrap; word-break: break-word; font-size: 14.5px; }
@@ -287,6 +287,22 @@
       .news-card h3 { font-size: 16.5px; }
       .staff-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
       .staff-row .sname { font-weight: 700; font-size: 15.5px; }
+
+      /* ---------- round avatars ---------- */
+      .av {
+        border-radius: 50%; flex: none; overflow: hidden;
+        background: var(--accent-soft); color: var(--accent-deep);
+        display: inline-flex; align-items: center; justify-content: center;
+        font-family: "Zen Old Mincho", serif; line-height: 1;
+      }
+      .av img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .av-24 { width: 24px; height: 24px; font-size: 12px; }
+      .av-28 { width: 28px; height: 28px; font-size: 14px; }
+      .av-40 { width: 40px; height: 40px; font-size: 17px; }
+      .av-44 { width: 44px; height: 44px; font-size: 19px; }
+      .av-72 { width: 72px; height: 72px; font-size: 30px; }
+      .reply .rhead { display: flex; align-items: center; gap: 6px; margin-bottom: 3px; }
+      .reply .rhead .rauthor { margin-right: 0; }
       .statusbadge { font-size: 11px; font-weight: 700; border-radius: 999px; padding: 2px 9px; background: var(--surface-2); color: var(--ink-soft); }
       .statusbadge.off { background: var(--danger-soft); color: var(--danger); }
       .initiative-title { font-family: "Zen Old Mincho", serif; font-size: 21px; font-weight: 700; letter-spacing: .04em; margin: 2px 0 10px; }
@@ -382,6 +398,7 @@
       </div>
       <div class="home-grid" id="home-grid"></div>
       <div class="home-foot">
+        <button id="myicon-btn">自分のアイコン</button>
         <button id="pinchange-btn">PINを変更</button>
         <button id="switch-btn">プロフィールを切り替え</button>
       </div>
@@ -528,6 +545,71 @@
       var appSettings = { store_name: "", initiative_title: "", initiative_body: "" };
       var staffCache = [];
       var selectedStaff = null;
+      var staffById = {}; // id -> staff_public row（avatar_data含む）
+
+      /* ============ アイコン（丸画像） ============ */
+      function indexStaff(rows) {
+        (rows || []).forEach(function (s) { if (s && s.id != null) staffById[s.id] = s; });
+      }
+      function avatarHtml(person, cls) {
+        var name = (person && person.name) || "？";
+        var av = person && person.avatar_data;
+        // 保存値が本物のJPEGデータURLのときだけ画像として描画する（それ以外は頭文字表示）
+        if (typeof av !== "string" || av.length > 300000 || !/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(av)) av = null;
+        if (av) return '<span class="av ' + cls + '"><img src="' + av + '" alt="" /></span>';
+        return '<span class="av ' + cls + '">' + esc(String(name).slice(0, 1)) + "</span>";
+      }
+      function authorAvatarHtml(authorId, authorName, cls) {
+        var s = staffById[authorId];
+        if (s) return avatarHtml(s, cls);
+        return avatarHtml({ name: authorName || "？" }, cls);
+      }
+      function applyAvatarLocal(id, dataUrl) {
+        if (staffById[id]) staffById[id].avatar_data = dataUrl;
+        staffCache.forEach(function (s) { if (s.id === id) s.avatar_data = dataUrl; });
+        if (me && me.id === id) me.avatar_data = dataUrl;
+      }
+      /* 選んだ写真を正方形に切り抜き、最大256×256のJPEGデータURLにする（保存上限に収める） */
+      function processAvatarFile(file) {
+        return new Promise(function (resolve, reject) {
+          if (!file) { reject(new Error("画像が選ばれていません。")); return; }
+          var url = URL.createObjectURL(file);
+          var img = new Image();
+          img.onload = function () {
+            try {
+              var side = Math.min(img.naturalWidth, img.naturalHeight);
+              if (!side) throw new Error("bad image");
+              var sx = (img.naturalWidth - side) / 2;
+              var sy = (img.naturalHeight - side) / 2;
+              var size = 256, quality = 0.82, out = null;
+              for (var i = 0; i < 12; i++) {
+                var cv = document.createElement("canvas");
+                cv.width = size; cv.height = size;
+                cv.getContext("2d").drawImage(img, sx, sy, side, side, 0, 0, size, size);
+                out = cv.toDataURL("image/jpeg", quality);
+                if (out.length <= 280000) break;
+                if (quality > 0.5) { quality = Math.max(0.5, quality - 0.12); continue; }
+                if (size > 96) { size = Math.floor(size * 0.7); quality = 0.75; continue; }
+                break;
+              }
+              URL.revokeObjectURL(url);
+              if (!out || out.length > 280000) {
+                reject(new Error("画像を保存できる大きさにできませんでした。別の画像でお試しください。"));
+                return;
+              }
+              resolve(out);
+            } catch (e) {
+              URL.revokeObjectURL(url);
+              reject(new Error("画像の読み込みに失敗しました。"));
+            }
+          };
+          img.onerror = function () {
+            URL.revokeObjectURL(url);
+            reject(new Error("画像の読み込みに失敗しました。対応していない形式の可能性があります。"));
+          };
+          img.src = url;
+        });
+      }
 
       function isAdmin() { return me && me.role === "admin"; }
       function canModify(authorId) { return me && (isAdmin() || authorId === me.id); }
@@ -560,6 +642,7 @@
       function loadPicker() {
         return sb("staff_public?select=*&status=eq.active&order=id.asc").then(function (rows) {
           staffCache = rows || [];
+          indexStaff(staffCache);
           var box = $("picker");
           box.innerHTML = "";
           if (!staffCache.length) {
@@ -569,7 +652,7 @@
           staffCache.forEach(function (s) {
             var b = document.createElement("button");
             b.type = "button";
-            b.innerHTML = '<span class="avatar">' + esc((s.name || "？").slice(0, 1)) + "</span>" +
+            b.innerHTML = avatarHtml(s, "av-40") +
               "<span style='flex:1;'>" + esc(s.name) + "</span>" +
               (s.role === "admin" ? '<span class="rolebadge admin">管理者</span>' : '<span class="rolebadge">スタッフ</span>');
             b.addEventListener("click", function () { selectStaff(s); });
@@ -650,7 +733,7 @@
       });
 
       function enterApp(s) {
-        me = { id: s.id, name: s.name, role: s.role, has_pin: true };
+        me = { id: s.id, name: s.name, role: s.role, has_pin: true, avatar_data: s.avatar_data || null };
         try { localStorage.setItem(LS_KEY, String(s.id)); } catch (e) {}
         loadSettings().catch(function () {});
         showHome();
@@ -694,6 +777,7 @@
       }
       $("gear-btn").addEventListener("click", function () { openSection("settings"); });
       $("pinchange-btn").addEventListener("click", function () { openSection("pinchange"); });
+      $("myicon-btn").addEventListener("click", function () { openSection("myicon"); });
 
       function openSection(key) {
         if (key === "videos") openPage("教育動画", renderVideos);
@@ -706,6 +790,7 @@
         else if (key === "staff") openPage("スタッフ管理", renderStaff);
         else if (key === "settings") openPage("管理者設定", renderSettings);
         else if (key === "pinchange") openPage("PINを変更", renderPinChange);
+        else if (key === "myicon") openPage("自分のアイコン", renderMyIcon);
       }
 
       /* ============ ① 教育動画 ============ */
@@ -1003,9 +1088,11 @@
         function load(body) {
           Promise.all([
             sb(cfg.postTable + "?select=*&order=created_at.desc"),
-            sb(cfg.childTable + "?select=*&order=created_at.asc")
+            sb(cfg.childTable + "?select=*&order=created_at.asc"),
+            sb("staff_public?select=*").catch(function () { return null; })
           ]).then(function (r) {
             posts = r[0] || []; children = r[1] || [];
+            if (r[2]) indexStaff(r[2]);
             draw(body);
           }).catch(function (e) { body.innerHTML = ""; errBox(body, e); });
         }
@@ -1016,7 +1103,7 @@
             '<div id="tp-error"></div><div class="btnrow"><button type="button" class="btn" id="tp-post">' + esc(cfg.postBtn) + "</button></div></div>";
           if (!posts.length) html += '<div class="empty">' + esc(cfg.emptyText) + "</div>";
           posts.forEach(function (p) {
-            html += '<div class="card post" data-post="' + p.id + '"><div class="phead"><span class="pauthor">' + esc(p.author_name) + '</span><span class="ptime">' + fmtDateTime(p.created_at) + "</span></div>" +
+            html += '<div class="card post" data-post="' + p.id + '"><div class="phead">' + authorAvatarHtml(p.author_id, p.author_name, "av-28") + '<span class="pauthor">' + esc(p.author_name) + '</span><span class="ptime">' + fmtDateTime(p.created_at) + "</span></div>" +
               '<div class="pbody" data-body="' + p.id + '">' + esc(p.body) + "</div>";
             if (canModify(p.author_id)) {
               html += '<div class="pactions"><button type="button" class="mini-btn" data-pedit="' + p.id + '">編集</button><button type="button" class="mini-btn danger" data-pdel="' + p.id + '">削除</button></div>';
@@ -1025,7 +1112,7 @@
             if (kids.length) {
               html += '<div class="replies">';
               kids.forEach(function (c) {
-                html += '<div class="reply"><span class="rauthor">' + esc(c.author_name) + '</span><span class="ptime">' + fmtDateTime(c.created_at) + '</span><div class="rbody" data-cbody="' + c.id + '">' + esc(c.body) + "</div>";
+                html += '<div class="reply"><div class="rhead">' + authorAvatarHtml(c.author_id, c.author_name, "av-24") + '<span class="rauthor">' + esc(c.author_name) + '</span><span class="ptime">' + fmtDateTime(c.created_at) + '</span></div><div class="rbody" data-cbody="' + c.id + '">' + esc(c.body) + "</div>";
                 if (canModify(c.author_id)) {
                   html += '<div><button type="button" class="mini-btn" data-cedit="' + c.id + '">編集</button><button type="button" class="mini-btn danger" data-cdel="' + c.id + '">削除</button></div>';
                 }
@@ -1329,20 +1416,22 @@
         }).catch(function (e) { body.innerHTML = ""; errBox(body, e); });
       }
       function drawStaff(body, allStaff) {
+        indexStaff(allStaff);
         var html = '<div class="card composer">' + adminPinFieldHtml() + '<div id="staff-error"></div></div>';
         html += '<h3 class="secttl">スタッフ一覧</h3>';
         allStaff.forEach(function (s) {
           var active = s.status === "active";
-          html += '<div class="card listcard"><div class="staff-row"><span class="sname">' + esc(s.name) + "</span>" +
+          html += '<div class="card listcard"><div class="staff-row">' + avatarHtml(s, "av-40") + '<span class="sname">' + esc(s.name) + "</span>" +
             (s.role === "admin" ? '<span class="rolebadge admin">管理者</span>' : '<span class="rolebadge">スタッフ</span>') +
             '<span class="statusbadge' + (active ? "" : " off") + '">' + (active ? "利用中" : "利用停止") + "</span>" +
             '<span class="statusbadge">' + (s.has_pin ? "PIN設定済み" : "PIN未設定") + "</span></div>" +
             '<div class="btnrow">' +
             '<button type="button" class="btn plain small" data-sedit="' + s.id + '">編集</button>' +
+            '<button type="button" class="btn plain small" data-savatar="' + s.id + '">アイコン</button>' +
             '<button type="button" class="btn plain small" data-spin="' + s.id + '">PINを再設定</button>' +
             (s.id === me.id ? "" : '<button type="button" class="btn plain small" data-sstatus="' + s.id + '" data-cur="' + esc(s.status) + '">' + (active ? "利用停止にする" : "利用を再開する") + "</button>") +
             "</div>" +
-            '<div data-seditbox="' + s.id + '"></div><div data-spinbox="' + s.id + '"></div>' +
+            '<div data-seditbox="' + s.id + '"></div><div data-savatarbox="' + s.id + '"></div><div data-spinbox="' + s.id + '"></div>' +
             "</div>";
         });
         html += '<div class="card composer section-gap"><p style="margin:0 0 2px; font-weight:700;">スタッフを追加</p>' +
@@ -1426,6 +1515,68 @@
           });
         });
 
+        body.querySelectorAll("[data-savatar]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            var id = Number(b.getAttribute("data-savatar"));
+            var target = allStaff.find(function (x) { return x.id === id; });
+            var box = body.querySelector('[data-savatarbox="' + id + '"]');
+            if (!target || !box) return;
+            if (box.innerHTML) { box.innerHTML = ""; return; }
+            box.innerHTML = '<div style="margin-top:12px; border-top:1px solid var(--line-soft); padding-top:12px;">' +
+              '<div style="display:flex; align-items:center; gap:12px;">' + avatarHtml(target, "av-44") +
+              '<span class="muted">' + esc(target.name) + ' さんのアイコン</span></div>' +
+              '<input id="sav-file-' + id + '" type="file" accept="image/*" class="hidden" />' +
+              '<div id="sav-preview-' + id + '"></div>' +
+              '<div id="sav-error-' + id + '"></div>' +
+              '<div class="btnrow"><button type="button" class="btn small" data-savpick="' + id + '">カメラロールから選ぶ</button>' +
+              '<button type="button" class="btn small hidden" data-savsave="' + id + '">この画像に設定</button>' +
+              (target.avatar_data ? '<button type="button" class="btn plain small" data-savclear="' + id + '">アイコンを削除</button>' : "") +
+              "</div></div>";
+            var pending = null;
+            var fileInput = box.querySelector("#sav-file-" + id);
+            box.querySelector("[data-savpick]").addEventListener("click", function () { fileInput.click(); });
+            fileInput.addEventListener("change", function () {
+              var f = this.files && this.files[0];
+              this.value = "";
+              if (!f) return;
+              var errEl = box.querySelector("#sav-error-" + id);
+              errEl.innerHTML = "";
+              processAvatarFile(f).then(function (dataUrl) {
+                pending = dataUrl;
+                box.querySelector("#sav-preview-" + id).innerHTML = '<div style="display:flex; align-items:center; gap:10px; margin-top:10px;"><span class="av av-44"><img src="' + dataUrl + '" alt="" /></span><span class="muted">新しいアイコン（プレビュー）</span></div>';
+                box.querySelector("[data-savsave]").classList.remove("hidden");
+              }).catch(function (e) { errBox(errEl, e); });
+            });
+            box.querySelector("[data-savsave]").addEventListener("click", function () {
+              if (!pending) return;
+              var apin = getAdminPin();
+              if (!apin) { staffErr(new Error("先に上の欄に管理者PINを入力してください。")); return; }
+              rpc("admin_set_avatar", { p_admin_id: me.id, p_admin_pin: apin, p_staff_id: id, p_avatar: pending }).then(function (res) {
+                if (res !== true) { staffErr(new Error("設定できませんでした。管理者PINが違う可能性があります。")); return; }
+                adminPin = apin;
+                applyAvatarLocal(id, pending);
+                toast(target.name + " さんのアイコンを設定しました");
+                renderStaff(body);
+              }).catch(staffErr);
+            });
+            var clearB = box.querySelector("[data-savclear]");
+            if (clearB) clearB.addEventListener("click", function () {
+              var apin = getAdminPin();
+              if (!apin) { staffErr(new Error("先に上の欄に管理者PINを入力してください。")); return; }
+              askConfirm(target.name + " さんのアイコンを削除しますか？", "削除する").then(function (ok) {
+                if (!ok) return;
+                rpc("admin_set_avatar", { p_admin_id: me.id, p_admin_pin: apin, p_staff_id: id, p_avatar: null }).then(function (res) {
+                  if (res !== true) { staffErr(new Error("削除できませんでした。管理者PINが違う可能性があります。")); return; }
+                  adminPin = apin;
+                  applyAvatarLocal(id, null);
+                  toast("アイコンを削除しました");
+                  renderStaff(body);
+                }).catch(staffErr);
+              });
+            });
+          });
+        });
+
         body.querySelectorAll("[data-spin]").forEach(function (b) {
           b.addEventListener("click", function () {
             var id = Number(b.getAttribute("data-spin"));
@@ -1464,6 +1615,9 @@
           body.innerHTML = '<div class="card"><p style="margin:0 0 2px; font-weight:700;">店舗名</p>' +
             '<label class="flabel" for="set-store">店舗名</label><input id="set-store" type="text" value="' + esc(appSettings.store_name || "") + '" />' +
             '<div id="set-error"></div><div class="btnrow"><button type="button" class="btn" id="set-save">保存する</button></div></div>' +
+            '<div class="card section-gap"><p style="margin:0 0 6px; font-weight:700;">自分のアイコン</p>' +
+            '<p class="muted" style="margin:0 0 10px;">カメラロールの写真を丸いアイコンとして設定できます。連絡・トークで名前の横に表示されます。他のスタッフのアイコンは「スタッフ管理」から設定できます。</p>' +
+            '<div class="btnrow"><button type="button" class="btn plain" id="set-go-myicon">自分のアイコンを設定</button></div></div>' +
             '<div class="card section-gap"><p style="margin:0 0 6px; font-weight:700;">その他の設定</p>' +
             '<p class="muted" style="margin:0 0 10px;">「今月の取り組み」の内容は、ホームの「今月の取り組み」画面から編集できます。動画・ニュース・スタッフの管理は、それぞれの画面で行います。</p>' +
             '<div class="btnrow"><button type="button" class="btn plain" id="set-go-ini">今月の取り組みを編集</button><button type="button" class="btn plain" id="set-go-staff">スタッフ管理へ</button></div></div>';
@@ -1480,7 +1634,80 @@
           });
           $("set-go-ini").addEventListener("click", function () { openSection("initiative"); });
           $("set-go-staff").addEventListener("click", function () { openSection("staff"); });
+          $("set-go-myicon").addEventListener("click", function () { openSection("myicon"); });
         }).catch(function (e) { body.innerHTML = ""; errBox(body, e); });
+      }
+
+      /* ============ 自分のアイコン ============ */
+      function renderMyIcon(body) {
+        var s = staffById[me.id];
+        var cur = (s && s.avatar_data) || me.avatar_data || null;
+        var pendingMyAvatar; // undefined = 未選択
+        var html = '<div class="card">' +
+          '<div style="display:flex; justify-content:center; margin:4px 0 10px;">' + avatarHtml({ name: me.name, avatar_data: cur }, "av-72") + "</div>" +
+          '<p style="margin:0; font-weight:700; text-align:center;">' + esc(me.name) + ' さんのアイコン</p>' +
+          '<p class="muted" style="margin:4px 0 0; text-align:center;">連絡・トークなどで、名前の横にこの丸アイコンが表示されます。</p>' +
+          '<input id="myicon-file" type="file" accept="image/*" class="hidden" />' +
+          '<div class="btnrow" style="justify-content:center;">' +
+          '<button type="button" class="btn" id="myicon-pick">カメラロールから選ぶ</button>' +
+          (cur ? '<button type="button" class="btn plain" id="myicon-clear">アイコンを削除</button>' : "") +
+          "</div>" +
+          '<div id="myicon-newbox" class="hidden" style="margin-top:14px; border-top:1px solid var(--line-soft); padding-top:4px;">' +
+          '<label class="flabel">新しいアイコン（プレビュー）</label>' +
+          '<div style="display:flex; justify-content:center;"><span class="av av-72"><img id="myicon-newimg" alt="" /></span></div>' +
+          "</div>" +
+          '<label class="flabel" for="myicon-pin">確認のため、あなたのPINを入力してください</label>' +
+          '<input id="myicon-pin" type="password" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="ログイン用PIN" />' +
+          '<div id="myicon-error"></div>' +
+          '<div class="btnrow"><button type="button" class="btn hidden" id="myicon-save">このアイコンに設定する</button></div>' +
+          "</div>";
+        body.innerHTML = html;
+
+        $("myicon-pick").addEventListener("click", function () { $("myicon-file").click(); });
+        $("myicon-file").addEventListener("change", function () {
+          var f = this.files && this.files[0];
+          this.value = "";
+          if (!f) return;
+          var errEl = $("myicon-error");
+          errEl.innerHTML = "";
+          processAvatarFile(f).then(function (dataUrl) {
+            pendingMyAvatar = dataUrl;
+            $("myicon-newimg").src = dataUrl;
+            $("myicon-newbox").classList.remove("hidden");
+            $("myicon-save").classList.remove("hidden");
+          }).catch(function (e) { errBox(errEl, e); });
+        });
+        $("myicon-save").addEventListener("click", function () {
+          var errEl = $("myicon-error");
+          errEl.innerHTML = "";
+          if (pendingMyAvatar === undefined) return;
+          var pin = $("myicon-pin").value.trim();
+          if (!validPin(pin)) { errBox(errEl, new Error("確認のため、あなたのPIN（4〜8桁の数字）を入力してください。")); return; }
+          rpc("self_set_avatar", { p_staff_id: me.id, p_pin: pin, p_avatar: pendingMyAvatar }).then(function (ok) {
+            if (ok !== true) { errBox(errEl, new Error("設定できませんでした。PINが違う可能性があります。")); return; }
+            if (isAdmin()) adminPin = pin;
+            applyAvatarLocal(me.id, pendingMyAvatar);
+            toast("アイコンを設定しました");
+            renderMyIcon(body);
+          }).catch(function (e) { errBox(errEl, e); });
+        });
+        var clearBtn = $("myicon-clear");
+        if (clearBtn) clearBtn.addEventListener("click", function () {
+          var errEl = $("myicon-error");
+          errEl.innerHTML = "";
+          var pin = $("myicon-pin").value.trim();
+          if (!validPin(pin)) { errBox(errEl, new Error("確認のため、あなたのPIN（4〜8桁の数字）を入力してください。")); return; }
+          askConfirm("アイコンを削除して、名前の頭文字の表示に戻しますか？", "削除する").then(function (ok) {
+            if (!ok) return;
+            rpc("self_set_avatar", { p_staff_id: me.id, p_pin: pin, p_avatar: null }).then(function (res) {
+              if (res !== true) { errBox(errEl, new Error("削除できませんでした。PINが違う可能性があります。")); return; }
+              if (isAdmin()) adminPin = pin;
+              applyAvatarLocal(me.id, null);
+              toast("アイコンを削除しました");
+              renderMyIcon(body);
+            }).catch(function (e) { errBox(errEl, e); });
+          });
+        });
       }
 
       /* ============ PIN変更（自分） ============ */
@@ -1517,7 +1744,7 @@
             if (savedId) {
               var s = staffCache.find(function (x) { return String(x.id) === String(savedId); });
               if (s) {
-                me = { id: s.id, name: s.name, role: s.role, has_pin: s.has_pin };
+                me = { id: s.id, name: s.name, role: s.role, has_pin: s.has_pin, avatar_data: s.avatar_data || null };
                 showHome();
                 return;
               }
