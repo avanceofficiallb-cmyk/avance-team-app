@@ -279,6 +279,13 @@
       .reply-form { display: flex; gap: 8px; margin-top: 10px; }
       .reply-form input { flex: 1; }
       .composer { margin-bottom: 16px; }
+      .pmedia { margin-top: 8px; }
+      .pmedia img { display: block; max-width: 100%; border-radius: 12px; }
+      .pmedia video { display: block; width: 100%; max-width: 100%; border-radius: 12px; background: #141210; }
+      .attach-preview { margin-top: 10px; }
+      .attach-preview img { display: block; max-width: 100%; max-height: 260px; border-radius: 12px; }
+      .attach-preview video { display: block; width: 100%; max-height: 260px; border-radius: 12px; background: #141210; }
+      .attach-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
       .listcard { margin-bottom: 12px; }
       .listcard h3 { margin: 0 0 4px; font-size: 16px; font-family: "Zen Old Mincho", serif; letter-spacing: .03em; }
       .kv { font-size: 13.5px; margin-top: 8px; }
@@ -465,6 +472,96 @@
       }
       function dbDelete(table, query) {
         return sb(table + "?" + query, { method: "DELETE" });
+      }
+
+      /* ============ トーク添付メディア（Supabase Storage・元の画質のまま） ============ */
+      var MEDIA_BUCKET = "talk-media";
+      var MEDIA_MAX = 50 * 1024 * 1024;
+      function mediaKind(file) {
+        if (!file) return null;
+        if (file.type && file.type.indexOf("image/") === 0) return "image";
+        if (file.type && file.type.indexOf("video/") === 0) return "video";
+        return null;
+      }
+      function mediaExt(file) {
+        var name = file.name || "";
+        var dot = name.lastIndexOf(".");
+        var ext = dot >= 0 ? name.slice(dot + 1).toLowerCase().replace(/[^a-z0-9]/g, "") : "";
+        if (!ext && file.type && file.type.indexOf("/") >= 0) ext = file.type.split("/")[1].toLowerCase().replace(/[^a-z0-9]/g, "");
+        return ext ? ext.slice(0, 10) : "bin";
+      }
+      function fmtBytes(n) {
+        if (n >= 1024 * 1024) return (n / (1024 * 1024)).toFixed(1).replace(/\.0$/, "") + "MB";
+        if (n >= 1024) return Math.round(n / 1024) + "KB";
+        return n + "B";
+      }
+      /* ファイルは一切加工せず、そのままアップロードする */
+      function uploadMedia(file, onProgress) {
+        return new Promise(function (resolve, reject) {
+          var path = "talk/" + me.id + "/" + Date.now() + "_" + Math.random().toString(36).slice(2, 10) + "." + mediaExt(file);
+          var xhr = new XMLHttpRequest();
+          xhr.open("POST", SUPABASE_URL + "/storage/v1/object/" + MEDIA_BUCKET + "/" + path, true);
+          xhr.setRequestHeader("apikey", SUPABASE_ANON_KEY);
+          xhr.setRequestHeader("Authorization", "Bearer " + SUPABASE_ANON_KEY);
+          xhr.setRequestHeader("Content-Type", file.type || "application/octet-stream");
+          xhr.upload.onprogress = function (ev) {
+            if (ev.lengthComputable && onProgress) onProgress(Math.round(ev.loaded / ev.total * 100));
+          };
+          xhr.onload = function () {
+            if (xhr.status >= 200 && xhr.status < 300) {
+              resolve(SUPABASE_URL + "/storage/v1/object/public/" + MEDIA_BUCKET + "/" + path);
+            } else {
+              reject(new Error("アップロードに失敗しました（" + xhr.status + "）。電波の良い場所で、もう一度お試しください。"));
+            }
+          };
+          xhr.onerror = function () {
+            reject(new Error("アップロードに失敗しました。通信環境を確認して、もう一度お試しください。"));
+          };
+          xhr.send(file);
+        });
+      }
+      /* 投稿削除時の後片付け（失敗しても無視する） */
+      function deleteMediaByUrl(url) {
+        if (!url) return;
+        var marker = "/object/public/" + MEDIA_BUCKET + "/";
+        var i = String(url).indexOf(marker);
+        if (i < 0) return;
+        var path = String(url).slice(i + marker.length);
+        try { path = decodeURIComponent(path); } catch (e) {}
+        fetch(SUPABASE_URL + "/storage/v1/object/" + MEDIA_BUCKET, {
+          method: "DELETE",
+          headers: { "apikey": SUPABASE_ANON_KEY, "Authorization": "Bearer " + SUPABASE_ANON_KEY, "Content-Type": "application/json" },
+          body: JSON.stringify({ prefixes: [path] })
+        }).catch(function () {});
+      }
+      function mediaHtml(item) {
+        if (!item || !item.media_url || !/^https:\/\//.test(String(item.media_url))) return "";
+        var url = esc(item.media_url);
+        if (item.media_type === "video") {
+          return '<div class="pmedia"><video src="' + url + '" controls playsinline preload="metadata"></video></div>';
+        }
+        if (item.media_type === "image") {
+          return '<div class="pmedia"><a href="' + url + '" target="_blank" rel="noopener"><img src="' + url + '" alt="添付画像" loading="lazy" /></a></div>';
+        }
+        return "";
+      }
+      function drawAttachPreview(container, file, onRemove) {
+        if (!container) return;
+        if (container._objUrl) { try { URL.revokeObjectURL(container._objUrl); } catch (e) {} container._objUrl = null; }
+        if (!file) { container.innerHTML = ""; container.classList.add("hidden"); return; }
+        var url = URL.createObjectURL(file);
+        container._objUrl = url;
+        var media = mediaKind(file) === "video"
+          ? '<video src="' + url + '" controls playsinline preload="metadata"></video>'
+          : '<img src="' + url + '" alt="添付のプレビュー" />';
+        container.innerHTML = media +
+          '<div class="attach-meta"><span class="faint">' + esc(file.name || "") + " ・ " + fmtBytes(file.size) + '</span>' +
+          '<button type="button" class="mini-btn danger">添付を取り消す</button></div>';
+        container.classList.remove("hidden");
+        container.querySelector("button").addEventListener("click", function () {
+          drawAttachPreview(container, null);
+          if (onRemove) onRemove();
+        });
       }
 
       /* ============ 共通ユーティリティ ============ */
@@ -1085,6 +1182,8 @@
       /* ============ ③ 連絡・トーク / ⑥ 店舗改善掲示板（共通） ============ */
       function makeThread(cfg) {
         var posts = [], children = [];
+        var pendingFile = null;   // 投稿フォームの添付（トークのみ）
+        var replyFiles = {};      // 返信フォームの添付（post_id -> File）
         function load(body) {
           Promise.all([
             sb(cfg.postTable + "?select=*&order=created_at.desc"),
@@ -1100,11 +1199,16 @@
         function draw(body) {
           var html = '<div class="card composer"><label class="flabel" for="tp-body" style="margin-top:0;">' + esc(cfg.composerLabel) + "</label>" +
             '<textarea id="tp-body" placeholder="' + esc(cfg.composerPh) + '"></textarea>' +
+            (cfg.media ?
+              '<input type="file" id="tp-file" accept="image/*,video/*" class="hidden" />' +
+              '<div class="btnrow" style="margin-top:10px;"><button type="button" class="btn plain small" id="tp-attach">画像・動画を添付</button>' +
+              '<span class="faint" style="align-self:center;">写真・動画は1つまで（50MBまで）</span></div>' +
+              '<div id="tp-preview" class="attach-preview hidden"></div><div id="tp-status"></div>' : "") +
             '<div id="tp-error"></div><div class="btnrow"><button type="button" class="btn" id="tp-post">' + esc(cfg.postBtn) + "</button></div></div>";
           if (!posts.length) html += '<div class="empty">' + esc(cfg.emptyText) + "</div>";
           posts.forEach(function (p) {
             html += '<div class="card post" data-post="' + p.id + '"><div class="phead">' + authorAvatarHtml(p.author_id, p.author_name, "av-28") + '<span class="pauthor">' + esc(p.author_name) + '</span><span class="ptime">' + fmtDateTime(p.created_at) + "</span></div>" +
-              '<div class="pbody" data-body="' + p.id + '">' + esc(p.body) + "</div>";
+              '<div class="pbody" data-body="' + p.id + '">' + esc(p.body) + "</div>" + mediaHtml(p);
             if (canModify(p.author_id)) {
               html += '<div class="pactions"><button type="button" class="mini-btn" data-pedit="' + p.id + '">編集</button><button type="button" class="mini-btn danger" data-pdel="' + p.id + '">削除</button></div>';
             }
@@ -1112,7 +1216,7 @@
             if (kids.length) {
               html += '<div class="replies">';
               kids.forEach(function (c) {
-                html += '<div class="reply"><div class="rhead">' + authorAvatarHtml(c.author_id, c.author_name, "av-24") + '<span class="rauthor">' + esc(c.author_name) + '</span><span class="ptime">' + fmtDateTime(c.created_at) + '</span></div><div class="rbody" data-cbody="' + c.id + '">' + esc(c.body) + "</div>";
+                html += '<div class="reply"><div class="rhead">' + authorAvatarHtml(c.author_id, c.author_name, "av-24") + '<span class="rauthor">' + esc(c.author_name) + '</span><span class="ptime">' + fmtDateTime(c.created_at) + '</span></div><div class="rbody" data-cbody="' + c.id + '">' + esc(c.body) + "</div>" + mediaHtml(c);
                 if (canModify(c.author_id)) {
                   html += '<div><button type="button" class="mini-btn" data-cedit="' + c.id + '">編集</button><button type="button" class="mini-btn danger" data-cdel="' + c.id + '">削除</button></div>';
                 }
@@ -1120,30 +1224,109 @@
               });
               html += "</div>";
             }
-            html += '<form class="reply-form" data-replyform="' + p.id + '"><input type="text" placeholder="' + esc(cfg.replyPh) + '" aria-label="返信" /><button type="submit" class="btn plain small">返信</button></form>';
+            html += '<form class="reply-form" data-replyform="' + p.id + '"><input type="text" placeholder="' + esc(cfg.replyPh) + '" aria-label="返信" />' +
+              (cfg.media ? '<button type="button" class="btn plain small" data-rattach="' + p.id + '">添付</button><input type="file" class="hidden" accept="image/*,video/*" data-rfile="' + p.id + '" />' : "") +
+              '<button type="submit" class="btn plain small">返信</button></form>' +
+              (cfg.media ? '<div class="attach-preview hidden" data-rpreview="' + p.id + '"></div><div data-rstatus="' + p.id + '"></div>' : "");
             html += "</div>";
           });
           body.innerHTML = html;
 
+          if (cfg.media) {
+            $("tp-attach").addEventListener("click", function () { $("tp-file").click(); });
+            $("tp-file").addEventListener("change", function () {
+              var f = this.files && this.files[0];
+              this.value = "";
+              if (!f) return;
+              var errEl = $("tp-error");
+              errEl.innerHTML = "";
+              if (!mediaKind(f)) { errBox(errEl, new Error("画像または動画のファイルを選んでください。")); return; }
+              if (f.size > MEDIA_MAX) { errBox(errEl, new Error("50MBを超えるファイルは貼れません。短い動画か、小さいファイルでお試しください。")); return; }
+              pendingFile = f;
+              drawAttachPreview($("tp-preview"), f, function () { pendingFile = null; });
+            });
+          }
           $("tp-post").addEventListener("click", function () {
             var text = $("tp-body").value.trim();
             var errEl = $("tp-error");
             errEl.innerHTML = "";
-            if (!text) { errBox(errEl, new Error("内容を入力してください。")); return; }
-            dbInsert(cfg.postTable, { body: text, author_id: me.id, author_name: me.name })
-              .then(function () { toast("投稿しました"); load(body); })
-              .catch(function (e) { errBox(errEl, e); });
+            var file = cfg.media ? pendingFile : null;
+            if (!text && !file) { errBox(errEl, new Error(cfg.media ? "内容を入力するか、画像・動画を添付してください。" : "内容を入力してください。")); return; }
+            if (!file) {
+              dbInsert(cfg.postTable, { body: text, author_id: me.id, author_name: me.name })
+                .then(function () { toast("投稿しました"); load(body); })
+                .catch(function (e) { errBox(errEl, e); });
+              return;
+            }
+            if (file.size > MEDIA_MAX) { errBox(errEl, new Error("50MBを超えるファイルは貼れません。短い動画か、小さいファイルでお試しください。")); return; }
+            var btn = $("tp-post");
+            var statusEl = $("tp-status");
+            btn.disabled = true;
+            uploadMedia(file, function (pct) {
+              if (statusEl) statusEl.innerHTML = '<p class="muted" style="margin:8px 0 0;">アップロード中… ' + pct + "%</p>";
+            }).then(function (url) {
+              return dbInsert(cfg.postTable, { body: text, author_id: me.id, author_name: me.name, media_url: url, media_type: mediaKind(file) });
+            }).then(function () {
+              pendingFile = null;
+              toast("投稿しました");
+              load(body);
+            }).catch(function (e) {
+              btn.disabled = false;
+              if (statusEl) statusEl.innerHTML = "";
+              errBox(errEl, e);
+            });
           });
+          if (cfg.media) {
+            body.querySelectorAll("[data-rattach]").forEach(function (b) {
+              b.addEventListener("click", function () {
+                var fi = body.querySelector('[data-rfile="' + b.getAttribute("data-rattach") + '"]');
+                if (fi) fi.click();
+              });
+            });
+            body.querySelectorAll("[data-rfile]").forEach(function (fi) {
+              fi.addEventListener("change", function () {
+                var pid = fi.getAttribute("data-rfile");
+                var f = fi.files && fi.files[0];
+                fi.value = "";
+                if (!f) return;
+                if (!mediaKind(f)) { errBox(body, new Error("画像または動画のファイルを選んでください。")); return; }
+                if (f.size > MEDIA_MAX) { errBox(body, new Error("50MBを超えるファイルは貼れません。短い動画か、小さいファイルでお試しください。")); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
+                replyFiles[pid] = f;
+                drawAttachPreview(body.querySelector('[data-rpreview="' + pid + '"]'), f, function () { delete replyFiles[pid]; });
+              });
+            });
+          }
           body.querySelectorAll("[data-replyform]").forEach(function (f) {
             f.addEventListener("submit", function (ev) {
               ev.preventDefault();
               var pid = Number(f.getAttribute("data-replyform"));
-              var input = f.querySelector("input");
+              var input = f.querySelector('input[type="text"]');
               var text = input.value.trim();
-              if (!text) return;
-              dbInsert(cfg.childTable, { post_id: pid, body: text, author_id: me.id, author_name: me.name })
-                .then(function () { load(body); })
-                .catch(function (e) { errBox(body, e); });
+              var file = cfg.media ? replyFiles[pid] : null;
+              if (!text && !file) return;
+              if (!file) {
+                dbInsert(cfg.childTable, { post_id: pid, body: text, author_id: me.id, author_name: me.name })
+                  .then(function () { load(body); })
+                  .catch(function (e) { errBox(body, e); });
+                return;
+              }
+              if (file.size > MEDIA_MAX) { errBox(body, new Error("50MBを超えるファイルは貼れません。短い動画か、小さいファイルでお試しください。")); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
+              var submitBtn = f.querySelector('[type="submit"]');
+              var statusEl = body.querySelector('[data-rstatus="' + pid + '"]');
+              submitBtn.disabled = true;
+              uploadMedia(file, function (pct) {
+                if (statusEl) statusEl.innerHTML = '<p class="muted" style="margin:6px 0 0;">アップロード中… ' + pct + "%</p>";
+              }).then(function (url) {
+                return dbInsert(cfg.childTable, { post_id: pid, body: text, author_id: me.id, author_name: me.name, media_url: url, media_type: mediaKind(file) });
+              }).then(function () {
+                delete replyFiles[pid];
+                load(body);
+              }).catch(function (e) {
+                submitBtn.disabled = false;
+                if (statusEl) statusEl.innerHTML = "";
+                errBox(body, e);
+                window.scrollTo({ top: 0, behavior: "smooth" });
+              });
             });
           });
           body.querySelectorAll("[data-pedit]").forEach(function (b) {
@@ -1155,20 +1338,30 @@
           body.querySelectorAll("[data-pdel]").forEach(function (b) {
             b.addEventListener("click", function () {
               var id = Number(b.getAttribute("data-pdel"));
+              var target = posts.find(function (x) { return x.id === id; });
+              var kids = childOf(id);
               askConfirm("この投稿を削除しますか？（返信も一緒に削除されます）", "削除する").then(function (ok) {
                 if (!ok) return;
-                dbDelete(cfg.postTable, "id=eq." + id).then(function () { toast("削除しました"); load(body); })
-                  .catch(function (e) { errBox(body, e); });
+                dbDelete(cfg.postTable, "id=eq." + id).then(function () {
+                  if (cfg.media) {
+                    if (target) deleteMediaByUrl(target.media_url);
+                    kids.forEach(function (c) { deleteMediaByUrl(c.media_url); });
+                  }
+                  toast("削除しました"); load(body);
+                }).catch(function (e) { errBox(body, e); });
               });
             });
           });
           body.querySelectorAll("[data-cdel]").forEach(function (b) {
             b.addEventListener("click", function () {
               var id = Number(b.getAttribute("data-cdel"));
+              var targetC = children.find(function (x) { return x.id === id; });
               askConfirm("この返信を削除しますか？", "削除する").then(function (ok) {
                 if (!ok) return;
-                dbDelete(cfg.childTable, "id=eq." + id).then(function () { toast("削除しました"); load(body); })
-                  .catch(function (e) { errBox(body, e); });
+                dbDelete(cfg.childTable, "id=eq." + id).then(function () {
+                  if (cfg.media && targetC) deleteMediaByUrl(targetC.media_url);
+                  toast("削除しました"); load(body);
+                }).catch(function (e) { errBox(body, e); });
               });
             });
           });
@@ -1185,7 +1378,7 @@
           cell.querySelector("[data-cancel]").addEventListener("click", function () { cell.innerHTML = old; });
           cell.querySelector("[data-save]").addEventListener("click", function () {
             var text = ta.value.trim();
-            if (!text) return;
+            if (!text && !src.media_url) return;
             dbUpdate(table, "id=eq." + id, { body: text }).then(function () { toast("更新しました"); load(body); })
               .catch(function (e) { errBox(body, e); });
           });
@@ -1193,7 +1386,7 @@
         return load;
       }
       var renderTalk = makeThread({
-        postTable: "talk_posts", childTable: "talk_replies",
+        postTable: "talk_posts", childTable: "talk_replies", media: true,
         composerLabel: "みんなへの連絡", composerPh: "連絡事項や共有したいことを書いてください",
         postBtn: "投稿する", replyPh: "返信を書く", emptyText: "まだ投稿がありません。最初の連絡を投稿してみましょう。"
       });
