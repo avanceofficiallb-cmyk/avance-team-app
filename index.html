@@ -305,6 +305,10 @@
       .kv .k { display: inline-block; font-size: 11px; font-weight: 700; color: var(--accent-deep); background: var(--accent-soft); border-radius: 6px; padding: 1px 8px; margin-right: 8px; letter-spacing: .05em; vertical-align: 1px; }
       .kv .v { white-space: pre-wrap; word-break: break-word; }
       .news-card h3 { font-size: 16.5px; }
+      .news-row { display: flex; gap: 12px; align-items: flex-start; }
+      .news-thumb { flex: none; display: block; width: 64px; height: 64px; border-radius: 10px; overflow: hidden; background: var(--surface-2); }
+      .news-thumb img { width: 64px; height: 64px; object-fit: cover; display: block; }
+      .news-main { flex: 1; min-width: 0; }
       .staff-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
       .staff-row .sname { font-weight: 700; font-size: 15.5px; }
 
@@ -623,6 +627,13 @@
         if (!url) return null;
         var m = String(url).match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?[^#]*v=|shorts\/|embed\/|live\/))([A-Za-z0-9_-]{6,})/);
         return m ? m[1] : null;
+      }
+      /* Instagramの投稿URLからサムネイル画像URLを組み立てる（取れなければ null） */
+      function igThumbUrl(url) {
+        if (!url) return null;
+        var m = String(url).match(/instagram\.com\/(?:p|reel|reels|tv)\/([A-Za-z0-9_-]+)/);
+        if (!m) return null;
+        return "https://www.instagram.com/p/" + m[1] + "/media/?size=m";
       }
       function validPin(pin) { return /^\d{4,8}$/.test(pin || ""); }
 
@@ -1856,14 +1867,22 @@
         }
         if (!items.length) html += '<div class="empty">ニュースはまだありません。</div>';
         items.forEach(function (n) {
-          html += '<div class="card listcard news-card"><h3>' + esc(n.title) + "</h3>" +
+          var inner = "<h3>" + esc(n.title) + "</h3>" +
             '<p class="faint" style="margin:0;">' + (n.author_handle ? esc(n.author_handle) + " ・ " : "") + (n.published_date ? fmtDate(n.published_date) : "") + "</p>";
-          if (n.description) html += '<div class="kv"><span class="v">' + esc(n.description) + "</span></div>";
-          if (n.learning_point) html += '<div class="kv"><span class="k">学び</span><span class="v">' + esc(n.learning_point) + "</span></div>";
-          html += '<div class="btnrow">';
-          if (n.instagram_url) html += '<a class="btn ghost small" href="' + esc(n.instagram_url) + '" target="_blank" rel="noopener">Instagramで見る</a>';
-          if (isAdmin()) html += '<button type="button" class="btn plain small" data-ndel="' + n.id + '" style="color:var(--danger);">削除</button>';
-          html += "</div></div>";
+          if (n.description) inner += '<div class="kv"><span class="v">' + esc(n.description) + "</span></div>";
+          if (n.learning_point) inner += '<div class="kv"><span class="k">学び</span><span class="v">' + esc(n.learning_point) + "</span></div>";
+          inner += '<div class="btnrow">';
+          if (n.instagram_url) inner += '<a class="btn ghost small" href="' + esc(n.instagram_url) + '" target="_blank" rel="noopener">Instagramで見る</a>';
+          if (isAdmin()) inner += '<button type="button" class="btn plain small" data-ndel="' + n.id + '" style="color:var(--danger);">削除</button>';
+          inner += "</div>";
+          var thumb = igThumbUrl(n.instagram_url);
+          if (thumb) {
+            html += '<div class="card listcard news-card"><div class="news-row">' +
+              '<a class="news-thumb" href="' + esc(n.instagram_url) + '" target="_blank" rel="noopener"><img src="' + esc(thumb) + '" alt="" loading="lazy" onerror="this.parentNode.style.display=\'none\'" /></a>' +
+              '<div class="news-main">' + inner + "</div></div></div>";
+          } else {
+            html += '<div class="card listcard news-card">' + inner + "</div>";
+          }
         });
         body.innerHTML = html;
         if (isAdmin()) {
