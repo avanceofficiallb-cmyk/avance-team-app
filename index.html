@@ -184,10 +184,16 @@
       }
       .home-grid { flex: 1; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(4, 1fr); gap: 12px; min-height: 0; }
       .home-grid button {
+        position: relative;
         background: var(--surface); border: 1px solid var(--line-soft); border-radius: 20px;
         box-shadow: var(--shadow); color: var(--ink);
         display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 9px;
         font-size: 15.5px; font-weight: 700; letter-spacing: .05em; padding: 10px 6px;
+      }
+      .unread-dot {
+        position: absolute; top: 10px; right: 10px; width: 12px; height: 12px; border-radius: 50%;
+        background: #c0392b; box-shadow: 0 0 0 2px var(--surface), 0 1px 4px rgba(120, 30, 20, .45);
+        pointer-events: none;
       }
       .home-grid button:active { transform: scale(.985); }
       .home-grid .ic {
@@ -644,6 +650,132 @@
       var selectedStaff = null;
       var staffById = {}; // id -> staff_public row（avatar_data含む）
 
+      /* ============ 未読ドット（read_state・件数なしの印だけ） ============ */
+      var READ_SECTIONS = ["videos", "events", "talk", "initiative", "recipes", "board", "news"];
+      var SECTION_OF_KEY = { videos: "videos", calendar: "events", talk: "talk", initiative: "initiative", recipes: "recipes", board: "board", news: "news" };
+      var readSeen = {};    // section -> last_seen_at (ms)
+      var unreadState = {}; // section -> true/false
+      var homeBtnEls = {};  // home item key -> button element
+
+      function upsertReadState(rows) {
+        return sb("read_state?on_conflict=staff_id,section", {
+          method: "POST",
+          headers: { "Prefer": "resolution=merge-duplicates,return=minimal" },
+          body: JSON.stringify(rows)
+        }).catch(function () { return null; });
+      }
+      function anyUnread() {
+        return READ_SECTIONS.some(function (s) { return !!unreadState[s]; });
+      }
+      function updateAppBadge() {
+        try {
+          if (!("setAppBadge" in navigator)) return;
+          var p = anyUnread() ? navigator.setAppBadge() : (navigator.clearAppBadge ? navigator.clearAppBadge() : null);
+          if (p && p.catch) p.catch(function () {});
+        } catch (e) {}
+      }
+      function updateDotsUI() {
+        Object.keys(homeBtnEls).forEach(function (key) {
+          var btn = homeBtnEls[key];
+          if (!btn) return;
+          var section = SECTION_OF_KEY[key];
+          var dot = btn.querySelector(".unread-dot");
+          if (section && unreadState[section]) {
+            if (!dot) {
+              dot = document.createElement("span");
+              dot.className = "unread-dot";
+              dot.setAttribute("aria-label", "未読あり");
+              btn.appendChild(dot);
+            }
+          } else if (dot) {
+            dot.remove();
+          }
+        });
+      }
+      function latestCreatedAt(path) {
+        return sb(path).then(function (rows) {
+          if (!rows || !rows.length || !rows[0].created_at) return null;
+          var t = Date.parse(rows[0].created_at);
+          return isNaN(t) ? null : t;
+        }).catch(function () { return null; });
+      }
+      function computeUnread() {
+        var neq = "&author_id=neq." + encodeURIComponent(me.id);
+        var ord = "&order=created_at.desc&limit=1";
+        return Promise.all([
+          latestCreatedAt("videos?select=created_at" + ord),
+          latestCreatedAt("events?select=created_at" + neq + ord),
+          latestCreatedAt("talk_posts?select=created_at" + neq + ord),
+          latestCreatedAt("talk_replies?select=created_at" + neq + ord),
+          latestCreatedAt("recipes?select=created_at" + neq + ord),
+          latestCreatedAt("board_posts?select=created_at" + neq + ord),
+          latestCreatedAt("board_comments?select=created_at" + neq + ord),
+          latestCreatedAt("news?select=created_at" + ord),
+          sb("settings?select=updated_at&id=eq.1").then(function (rows) {
+            var u = rows && rows[0] ? rows[0].updated_at : null;
+            if (u) appSettings.updated_at = u;
+            if (!u) return null;
+            var t = Date.parse(u);
+            return isNaN(t) ? null : t;
+          }).catch(function () {
+            if (!appSettings.updated_at) return null;
+            var t = Date.parse(appSettings.updated_at);
+            return isNaN(t) ? null : t;
+          })
+        ]).then(function (r) {
+          function newer(ts, section) { return ts != null && ts > (readSeen[section] || 0); }
+          unreadState = {
+            videos: newer(r[0], "videos"),
+            events: newer(r[1], "events"),
+            talk: newer(r[2], "talk") || newer(r[3], "talk"),
+            recipes: newer(r[4], "recipes"),
+            board: newer(r[5], "board") || newer(r[6], "board"),
+            news: newer(r[7], "news"),
+            initiative: newer(r[8], "initiative")
+          };
+          updateDotsUI();
+          updateAppBadge();
+        });
+      }
+      function refreshUnread() {
+        if (!me) return Promise.resolve();
+        return sb("read_state?select=*&staff_id=eq." + encodeURIComponent(me.id)).then(function (rows) {
+          rows = rows || [];
+          if (!rows.length) {
+            /* 初回：既存の内容はすべて既読扱いにして、7セクション分を現在時刻で作る */
+            var nowIso = new Date().toISOString();
+            var nowMs = Date.parse(nowIso);
+            READ_SECTIONS.forEach(function (s) { readSeen[s] = nowMs; });
+            unreadState = {};
+            updateDotsUI();
+            updateAppBadge();
+            return upsertReadState(READ_SECTIONS.map(function (s) {
+              return { staff_id: me.id, section: s, last_seen_at: nowIso };
+            }));
+          }
+          rows.forEach(function (r) {
+            var t = Date.parse(r.last_seen_at);
+            if (!isNaN(t)) readSeen[r.section] = Math.max(readSeen[r.section] || 0, t);
+          });
+          return computeUnread();
+        }).catch(function () {
+          /* read_state が読めなくてもアプリは止めない（ドットなしで続行） */
+          unreadState = {};
+          updateDotsUI();
+        });
+      }
+      function markSeen(section) {
+        if (!me || !section) return;
+        var nowIso = new Date().toISOString();
+        readSeen[section] = Date.parse(nowIso);
+        if (unreadState[section]) {
+          unreadState[section] = false;
+          updateDotsUI();
+          updateAppBadge();
+        }
+        upsertReadState([{ staff_id: me.id, section: section, last_seen_at: nowIso }]);
+      }
+
       /* ============ アイコン（丸画像） ============ */
       function indexStaff(rows) {
         (rows || []).forEach(function (s) { if (s && s.id != null) staffById[s.id] = s; });
@@ -837,6 +969,8 @@
       }
       function logout() {
         me = null; adminPin = null; selectedStaff = null;
+        readSeen = {}; unreadState = {};
+        try { if ("clearAppBadge" in navigator) { var cp = navigator.clearAppBadge(); if (cp && cp.catch) cp.catch(function () {}); } } catch (e) {}
         try { localStorage.removeItem(LS_KEY); } catch (e) {}
         backToPicker();
         loadPicker().catch(function () {});
@@ -858,19 +992,24 @@
       function buildHomeGrid() {
         var grid = $("home-grid");
         grid.innerHTML = "";
+        homeBtnEls = {};
         HOME_ITEMS.forEach(function (item) {
           var b = document.createElement("button");
           b.type = "button";
           b.innerHTML = '<span class="ic">' + item.icon + '</span><span>' + esc(item.label) + "</span>";
           b.addEventListener("click", function () { openSection(item.key); });
           grid.appendChild(b);
+          homeBtnEls[item.key] = b;
         });
+        updateDotsUI();
       }
       function showHome() {
         if (!me) { showOnly("view-login"); return; }
         $("home-who").textContent = me.name + " さん（" + (me.role === "admin" ? "管理者" : "スタッフ") + "）でログイン中";
         $("gear-btn").classList.toggle("hidden", !isAdmin());
         showOnly("view-home");
+        updateDotsUI();
+        refreshUnread();
       }
       $("gear-btn").addEventListener("click", function () { openSection("settings"); });
       $("pinchange-btn").addEventListener("click", function () { openSection("pinchange"); });
@@ -900,6 +1039,7 @@
         sb("videos?select=*&order=sort_order.asc,id.asc").then(function (rows) {
           videos = rows || [];
           drawVideos(body);
+          markSeen("videos");
         }).catch(function (e) { body.innerHTML = ""; errBox(body, e); });
       }
       function drawVideos(body) {
@@ -1023,8 +1163,10 @@
           payload.sort_order = maxOrder + 1;
           p = dbInsert("videos", payload);
         }
+        var wasEdit = !!editingVideoId;
         p.then(function () {
-          toast(editingVideoId ? "動画を更新しました" : "動画を追加しました");
+          toast(wasEdit ? "動画を更新しました" : "動画を追加しました");
+          if (!wasEdit) markSeen("videos");
           editingVideoId = null; videoFormGenre = null;
           renderVideos(body);
         }).catch(function (e) { errBox(errEl, e); });
@@ -1063,6 +1205,7 @@
         sb("events?select=*&order=date.asc,created_at.asc").then(function (rows) {
           events = rows || [];
           drawCalendar(body);
+          markSeen("events");
         }).catch(function (e) { body.innerHTML = ""; errBox(body, e); });
       }
       function drawCalendar(body) {
@@ -1193,6 +1336,7 @@
             posts = r[0] || []; children = r[1] || [];
             if (r[2]) indexStaff(r[2]);
             draw(body);
+            if (cfg.seen) markSeen(cfg.seen);
           }).catch(function (e) { body.innerHTML = ""; errBox(body, e); });
         }
         function childOf(pid) { return children.filter(function (c) { return c.post_id === pid; }); }
@@ -1386,19 +1530,19 @@
         return load;
       }
       var renderTalk = makeThread({
-        postTable: "talk_posts", childTable: "talk_replies", media: true,
+        postTable: "talk_posts", childTable: "talk_replies", media: true, seen: "talk",
         composerLabel: "みんなへの連絡", composerPh: "連絡事項や共有したいことを書いてください",
         postBtn: "投稿する", replyPh: "返信を書く", emptyText: "まだ投稿がありません。最初の連絡を投稿してみましょう。"
       });
       var renderBoard = makeThread({
-        postTable: "board_posts", childTable: "board_comments",
+        postTable: "board_posts", childTable: "board_comments", seen: "board",
         composerLabel: "改善のアイデア・気づき", composerPh: "お店をよくするための提案や気づきを書いてください",
         postBtn: "投稿する", replyPh: "コメントを書く", emptyText: "まだ投稿がありません。改善アイデアをお待ちしています。"
       });
 
       /* ============ ④ 今月の取り組み ============ */
       function renderInitiative(body) {
-        loadSettings().then(function () { drawInitiative(body); })
+        loadSettings().then(function () { drawInitiative(body); markSeen("initiative"); })
           .catch(function (e) { body.innerHTML = ""; errBox(body, e); });
       }
       function drawInitiative(body) {
@@ -1418,8 +1562,10 @@
           $("ini-save").addEventListener("click", function () {
             var t = $("ini-title").value.trim();
             var b = $("ini-body").value.trim();
-            dbUpdate("settings", "id=eq.1", { initiative_title: t, initiative_body: b }).then(function () {
-              appSettings.initiative_title = t; appSettings.initiative_body = b;
+            var nowIso = new Date().toISOString();
+            dbUpdate("settings", "id=eq.1", { initiative_title: t, initiative_body: b, updated_at: nowIso }).then(function () {
+              appSettings.initiative_title = t; appSettings.initiative_body = b; appSettings.updated_at = nowIso;
+              markSeen("initiative");
               toast("保存しました"); drawInitiative(body);
             }).catch(function (e) { errBox($("ini-error"), e); });
           });
@@ -1432,6 +1578,7 @@
         sb("recipes?select=*&order=created_at.desc").then(function (rows) {
           recipes = rows || [];
           drawRecipes(body);
+          markSeen("recipes");
         }).catch(function (e) { body.innerHTML = ""; errBox(body, e); });
       }
       function drawRecipes(body) {
@@ -1532,6 +1679,7 @@
       function renderNews(body) {
         sb("news?select=*&order=created_at.desc").then(function (rows) {
           drawNews(body, rows || []);
+          markSeen("news");
         }).catch(function (e) { body.innerHTML = ""; errBox(body, e); });
       }
       function drawNews(body, items) {
@@ -1573,7 +1721,7 @@
             var errEl = $("n-error");
             errEl.innerHTML = "";
             if (!payload.title) { errBox(errEl, new Error("タイトルを入力してください。")); return; }
-            dbInsert("news", payload).then(function () { toast("追加しました"); renderNews(body); })
+            dbInsert("news", payload).then(function () { markSeen("news"); toast("追加しました"); renderNews(body); })
               .catch(function (e) { errBox(errEl, e); });
           });
           body.querySelectorAll("[data-ndel]").forEach(function (b) {
@@ -1819,8 +1967,11 @@
             var errEl = $("set-error");
             errEl.innerHTML = "";
             if (!name) { errBox(errEl, new Error("店舗名を入力してください。")); return; }
-            dbUpdate("settings", "id=eq.1", { store_name: name }).then(function () {
+            var nowIso = new Date().toISOString();
+            dbUpdate("settings", "id=eq.1", { store_name: name, updated_at: nowIso }).then(function () {
               appSettings.store_name = name;
+              appSettings.updated_at = nowIso;
+              markSeen("initiative");
               $("home-store").textContent = name;
               toast("店舗名を保存しました");
             }).catch(function (e) { errBox(errEl, e); });
