@@ -678,7 +678,7 @@
       function updateAppBadge() {
         try {
           if (!("setAppBadge" in navigator)) return;
-          var p = anyUnread() ? navigator.setAppBadge() : (navigator.clearAppBadge ? navigator.clearAppBadge() : null);
+          var p = anyUnread() ? navigator.setAppBadge(1) : (navigator.clearAppBadge ? navigator.clearAppBadge() : null);
           if (p && p.catch) p.catch(function () {});
         } catch (e) {}
       }

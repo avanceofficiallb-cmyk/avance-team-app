@@ -17,11 +17,12 @@ self.addEventListener("push", (event) => {
     }),
   ];
   // ホーム画面アイコンに印を付ける（通知許可済みの端末でのみ表示される）
+  // iOSでは引数なしだと表示されないため、数字（1）を明示する
   try {
     if (self.navigator && "setAppBadge" in self.navigator) {
-      tasks.push(self.navigator.setAppBadge().catch(() => {}));
+      tasks.push(self.navigator.setAppBadge(1).catch(() => {}));
     } else if ("setAppBadge" in self.registration) {
-      tasks.push(self.registration.setAppBadge().catch(() => {}));
+      tasks.push(self.registration.setAppBadge(1).catch(() => {}));
     }
   } catch (e) { /* 非対応環境では何もしない */ }
   event.waitUntil(Promise.all(tasks));
