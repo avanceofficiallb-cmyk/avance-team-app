@@ -295,6 +295,8 @@
       .pmedia { margin-top: 8px; }
       .pmedia img { display: block; max-width: 100%; border-radius: 12px; }
       .pmedia video { display: block; width: 100%; max-width: 100%; border-radius: 12px; background: #141210; }
+      .rmedia { display: block; margin-bottom: 10px; }
+      .rmedia img { display: block; width: 100%; max-height: 220px; object-fit: cover; border-radius: 12px; }
       .attach-preview { margin-top: 10px; }
       .attach-preview img { display: block; max-width: 100%; max-height: 260px; border-radius: 12px; }
       .attach-preview video { display: block; width: 100%; max-height: 260px; border-radius: 12px; background: #141210; }
@@ -514,9 +516,9 @@
         return n + "B";
       }
       /* ファイルは一切加工せず、そのままアップロードする */
-      function uploadMedia(file, onProgress) {
+      function uploadMedia(file, onProgress, folder) {
         return new Promise(function (resolve, reject) {
-          var path = "talk/" + me.id + "/" + Date.now() + "_" + Math.random().toString(36).slice(2, 10) + "." + mediaExt(file);
+          var path = (folder || "talk") + "/" + me.id + "/" + Date.now() + "_" + Math.random().toString(36).slice(2, 10) + "." + mediaExt(file);
           var xhr = new XMLHttpRequest();
           xhr.open("POST", SUPABASE_URL + "/storage/v1/object/" + MEDIA_BUCKET + "/" + path, true);
           xhr.setRequestHeader("apikey", SUPABASE_ANON_KEY);
@@ -1745,12 +1747,36 @@
 
       /* ============ ⑤ カラーレシピ ============ */
       var recipes = [], recipeQuery = "", editingRecipeId = null;
+      var recipeFile = null;        // フォームで新しく選んだ画像
+      var recipeDropMedia = false;  // 編集時：登録済みの画像を外す
       function renderRecipes(body) {
+        recipeFile = null;
+        recipeDropMedia = false;
         sb("recipes?select=*&order=created_at.desc").then(function (rows) {
           recipes = rows || [];
           drawRecipes(body);
           markSeen("recipes");
         }).catch(function (e) { body.innerHTML = ""; errBox(body, e); });
+      }
+      /* レシピフォームの画像プレビュー（新規選択 or 登録済み画像） */
+      function drawRecipePreview() {
+        var box = $("r-preview");
+        if (!box) return;
+        if (recipeFile) {
+          drawAttachPreview(box, recipeFile, function () { recipeFile = null; drawRecipePreview(); });
+          return;
+        }
+        var r = editingRecipeId ? recipes.find(function (x) { return x.id === editingRecipeId; }) : null;
+        if (r && r.media_url && r.media_type === "image" && !recipeDropMedia && /^https:\/\//.test(String(r.media_url))) {
+          if (box._objUrl) { try { URL.revokeObjectURL(box._objUrl); } catch (e) {} box._objUrl = null; }
+          box.innerHTML = '<img src="' + esc(r.media_url) + '" alt="登録済みの画像" />' +
+            '<div class="attach-meta"><span class="faint">登録済みの画像</span>' +
+            '<button type="button" class="mini-btn danger">画像を外す</button></div>';
+          box.classList.remove("hidden");
+          box.querySelector("button").addEventListener("click", function () { recipeDropMedia = true; drawRecipePreview(); });
+          return;
+        }
+        drawAttachPreview(box, null);
       }
       function drawRecipes(body) {
         var html = '<input id="recipe-search" type="search" placeholder="カラー名・薬剤名で検索" value="' + esc(recipeQuery) + '" style="margin-bottom:14px;" />';
@@ -1760,6 +1786,10 @@
           '<label class="flabel" for="r-recipe">レシピ（作り方）</label><textarea id="r-recipe" style="min-height:4em;" placeholder="使用薬剤と量、手順など"></textarea>' +
           '<label class="flabel" for="r-ratio">配合比</label><input id="r-ratio" type="text" placeholder="例：1：1（OX 6%）" />' +
           '<label class="flabel" for="r-note">メモ</label><textarea id="r-note" style="min-height:3em;" placeholder="放置時間、注意点など"></textarea>' +
+          '<input type="file" id="r-file" accept="image/*" class="hidden" />' +
+          '<div class="btnrow" style="margin-top:10px;"><button type="button" class="btn plain small" id="r-attach">画像を添付</button>' +
+          '<span class="faint" style="align-self:center;">画像は1枚まで（50MBまで）</span></div>' +
+          '<div id="r-preview" class="attach-preview hidden"></div><div id="r-status"></div>' +
           '<div id="r-error"></div><div class="btnrow"><button type="button" class="btn" id="r-save">' + (editingRecipeId ? "保存する" : "登録する") + "</button>" +
           (editingRecipeId ? '<button type="button" class="btn plain" id="r-cancel">編集をやめる</button>' : "") + "</div></div>";
 
@@ -1771,7 +1801,11 @@
         html += '<div id="recipe-list">';
         if (!list.length) html += '<div class="empty">' + (recipes.length ? "検索に合うレシピがありません。" : "レシピはまだ登録されていません。") + "</div>";
         list.forEach(function (r) {
-          html += '<div class="card listcard"><h3>' + esc(r.color_name) + "</h3>" +
+          html += '<div class="card listcard">';
+          if (r.media_url && r.media_type === "image" && /^https:\/\//.test(String(r.media_url))) {
+            html += '<a class="rmedia" href="' + esc(r.media_url) + '" target="_blank" rel="noopener"><img src="' + esc(r.media_url) + '" alt="レシピ画像" loading="lazy" /></a>';
+          }
+          html += "<h3>" + esc(r.color_name) + "</h3>" +
             '<p class="faint" style="margin:0;">' + esc(r.author_name || "") + " ・ " + fmtDateTime(r.created_at) + "</p>";
           if (r.products) html += '<div class="kv"><span class="k">薬剤</span><span class="v">' + esc(r.products) + "</span></div>";
           if (r.recipe) html += '<div class="kv"><span class="k">レシピ</span><span class="v">' + esc(r.recipe) + "</span></div>";
@@ -1797,6 +1831,20 @@
           if (keepFocus) { var si = $("recipe-search"); si.focus(); try { si.setSelectionRange(pos, pos); } catch (e) {} }
           void q2;
         });
+        drawRecipePreview();
+        $("r-attach").addEventListener("click", function () { $("r-file").click(); });
+        $("r-file").addEventListener("change", function () {
+          var f = this.files && this.files[0];
+          this.value = "";
+          if (!f) return;
+          var errEl = $("r-error");
+          errEl.innerHTML = "";
+          if (mediaKind(f) !== "image") { errBox(errEl, new Error("画像のファイルを選んでください。")); return; }
+          if (f.size > MEDIA_MAX) { errBox(errEl, new Error("50MBを超えるファイルは貼れません。小さいファイルでお試しください。")); return; }
+          recipeFile = f;
+          recipeDropMedia = false;
+          drawRecipePreview();
+        });
         $("r-save").addEventListener("click", function () {
           var payload = {
             color_name: $("r-color").value.trim(),
@@ -1808,22 +1856,51 @@
           var errEl = $("r-error");
           errEl.innerHTML = "";
           if (!payload.color_name) { errBox(errEl, new Error("カラー名を入力してください。")); return; }
-          var p = editingRecipeId
-            ? dbUpdate("recipes", "id=eq." + editingRecipeId, payload)
-            : dbInsert("recipes", Object.assign(payload, { author_id: me.id, author_name: me.name }));
-          p.then(function () {
-            toast(editingRecipeId ? "レシピを更新しました" : "レシピを登録しました");
-            editingRecipeId = null;
-            renderRecipes(body);
-          }).catch(function (e) { errBox(errEl, e); });
+          var editing = editingRecipeId ? recipes.find(function (x) { return x.id === editingRecipeId; }) : null;
+          var oldUrl = editing ? editing.media_url : null;
+          var wasEditing = !!editingRecipeId;
+          function finish(mediaFields) {
+            var data = Object.assign({}, payload, mediaFields || {});
+            var p = wasEditing
+              ? dbUpdate("recipes", "id=eq." + editingRecipeId, data)
+              : dbInsert("recipes", Object.assign(data, { author_id: me.id, author_name: me.name }));
+            p.then(function () {
+              /* 差し替え・削除で不要になった旧画像は片付ける（失敗しても無視） */
+              if (oldUrl && mediaFields && mediaFields.media_url !== oldUrl) deleteMediaByUrl(oldUrl);
+              toast(wasEditing ? "レシピを更新しました" : "レシピを登録しました");
+              editingRecipeId = null;
+              renderRecipes(body);
+            }).catch(function (e) { errBox(errEl, e); });
+          }
+          if (recipeFile) {
+            if (recipeFile.size > MEDIA_MAX) { errBox(errEl, new Error("50MBを超えるファイルは貼れません。小さいファイルでお試しください。")); return; }
+            var btn = $("r-save");
+            var statusEl = $("r-status");
+            btn.disabled = true;
+            uploadMedia(recipeFile, function (pct) {
+              if (statusEl) statusEl.innerHTML = '<p class="muted" style="margin:8px 0 0;">アップロード中… ' + pct + "%</p>";
+            }, "recipes").then(function (url) {
+              finish({ media_url: url, media_type: "image" });
+            }).catch(function (e) {
+              btn.disabled = false;
+              if (statusEl) statusEl.innerHTML = "";
+              errBox(errEl, e);
+            });
+          } else if (wasEditing && recipeDropMedia) {
+            finish({ media_url: null, media_type: null });
+          } else {
+            finish(null);
+          }
         });
         var rc = $("r-cancel");
-        if (rc) rc.addEventListener("click", function () { editingRecipeId = null; drawRecipes(body); });
+        if (rc) rc.addEventListener("click", function () { editingRecipeId = null; recipeFile = null; recipeDropMedia = false; drawRecipes(body); });
         body.querySelectorAll("[data-redit]").forEach(function (b) {
           b.addEventListener("click", function () {
             var r = recipes.find(function (x) { return x.id === Number(b.getAttribute("data-redit")); });
             if (!r) return;
             editingRecipeId = r.id;
+            recipeFile = null;
+            recipeDropMedia = false;
             drawRecipes(body);
             $("r-color").value = r.color_name || "";
             $("r-products").value = r.products || "";
@@ -1839,7 +1916,10 @@
             var r = recipes.find(function (x) { return x.id === id; });
             askConfirm("レシピ「" + (r ? r.color_name : "") + "」を削除しますか？", "削除する").then(function (ok) {
               if (!ok) return;
-              dbDelete("recipes", "id=eq." + id).then(function () { toast("削除しました"); if (editingRecipeId === id) editingRecipeId = null; renderRecipes(body); })
+              dbDelete("recipes", "id=eq." + id).then(function () {
+                  if (r) deleteMediaByUrl(r.media_url);
+                  toast("削除しました"); if (editingRecipeId === id) editingRecipeId = null; renderRecipes(body);
+                })
                 .catch(function (e) { errBox(body, e); });
             });
           });
