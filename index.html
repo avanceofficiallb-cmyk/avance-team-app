@@ -311,6 +311,16 @@
       .news-thumb { flex: none; display: block; width: 64px; height: 64px; border-radius: 10px; overflow: hidden; background: var(--surface-2); }
       .news-thumb img { width: 64px; height: 64px; object-fit: cover; display: block; }
       .news-main { flex: 1; min-width: 0; }
+      .news-cat-list { display: grid; gap: 12px; }
+      .news-cat-btn {
+        position: relative; width: 100%;
+        background: var(--surface); border: 1px solid var(--line-soft); border-radius: var(--radius);
+        box-shadow: var(--shadow); color: var(--ink);
+        font-family: "Zen Old Mincho", "Hiragino Mincho ProN", serif;
+        font-size: 20px; font-weight: 700; letter-spacing: .1em;
+        padding: 30px 16px; text-align: center;
+      }
+      .news-cat-btn:active { transform: scale(.99); }
       .staff-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
       .staff-row .sname { font-weight: 700; font-size: 15.5px; }
 
@@ -674,8 +684,8 @@
       var staffById = {}; // id -> staff_public row（avatar_data含む）
 
       /* ============ 未読ドット（read_state・件数なしの印だけ） ============ */
-      var READ_SECTIONS = ["videos", "events", "talk", "initiative", "recipes", "board", "news"];
-      var SECTION_OF_KEY = { videos: "videos", calendar: "events", talk: "talk", initiative: "initiative", recipes: "recipes", board: "board", news: "news" };
+      var READ_SECTIONS = ["videos", "events", "talk", "initiative", "recipes", "board", "news_hair", "news_eye", "news_nail"];
+      var SECTION_OF_KEY = { videos: "videos", calendar: "events", talk: "talk", initiative: "initiative", recipes: "recipes", board: "board" };
       var readSeen = {};    // section -> last_seen_at (ms)
       var unreadState = {}; // section -> true/false
       var homeBtnEls = {};  // home item key -> button element
@@ -702,8 +712,11 @@
           var btn = homeBtnEls[key];
           if (!btn) return;
           var section = SECTION_OF_KEY[key];
+          /* BEAUTY NEWSのドットは、3職種のどれかに新着があれば点灯する */
+          var has = section ? !!unreadState[section]
+            : (key === "news" ? !!(unreadState["news_hair"] || unreadState["news_eye"] || unreadState["news_nail"]) : false);
           var dot = btn.querySelector(".unread-dot");
-          if (section && unreadState[section]) {
+          if (has) {
             if (!dot) {
               dot = document.createElement("span");
               dot.className = "unread-dot";
@@ -722,6 +735,23 @@
           return isNaN(t) ? null : t;
         }).catch(function () { return null; });
       }
+      /* ニュースは職種ごとに最新の作成時刻を取る（category未設定の既存ニュースは美容師扱い） */
+      function latestNewsByCategory() {
+        return sb("news?select=created_at,category&order=created_at.desc&limit=100").then(function (rows) {
+          var out = { hair: null, eye: null, nail: null };
+          (rows || []).forEach(function (r) {
+            var c = r.category || "hair";
+            if (!(c in out) || !r.created_at) return;
+            var t = Date.parse(r.created_at);
+            if (!isNaN(t) && (out[c] == null || t > out[c])) out[c] = t;
+          });
+          return out;
+        }).catch(function () {
+          return latestCreatedAt("news?select=created_at&order=created_at.desc&limit=1").then(function (t) {
+            return { hair: t, eye: null, nail: null };
+          });
+        });
+      }
       function computeUnread() {
         var neq = "&author_id=neq." + encodeURIComponent(me.id);
         var ord = "&order=created_at.desc&limit=1";
@@ -733,7 +763,7 @@
           latestCreatedAt("recipes?select=created_at" + neq + ord),
           latestCreatedAt("board_posts?select=created_at" + neq + ord),
           latestCreatedAt("board_comments?select=created_at" + neq + ord),
-          latestCreatedAt("news?select=created_at" + ord),
+          latestNewsByCategory(),
           sb("settings?select=updated_at&id=eq.1").then(function (rows) {
             var u = rows && rows[0] ? rows[0].updated_at : null;
             if (u) appSettings.updated_at = u;
@@ -753,7 +783,9 @@
             talk: newer(r[2], "talk") || newer(r[3], "talk"),
             recipes: newer(r[4], "recipes"),
             board: newer(r[5], "board") || newer(r[6], "board"),
-            news: newer(r[7], "news"),
+            news_hair: newer(r[7].hair, "news_hair"),
+            news_eye: newer(r[7].eye, "news_eye"),
+            news_nail: newer(r[7].nail, "news_nail"),
             initiative: newer(r[8], "initiative")
           };
           updateDotsUI();
@@ -765,7 +797,7 @@
         return sb("read_state?select=*&staff_id=eq." + encodeURIComponent(me.id)).then(function (rows) {
           rows = rows || [];
           if (!rows.length) {
-            /* 初回：既存の内容はすべて既読扱いにして、7セクション分を現在時刻で作る */
+            /* 初回：既存の内容はすべて既読扱いにして、全セクション分を現在時刻で作る */
             var nowIso = new Date().toISOString();
             var nowMs = Date.parse(nowIso);
             READ_SECTIONS.forEach(function (s) { readSeen[s] = nowMs; });
@@ -780,6 +812,12 @@
             var t = Date.parse(r.last_seen_at);
             if (!isNaN(t)) readSeen[r.section] = Math.max(readSeen[r.section] || 0, t);
           });
+          /* 旧「news」セクションの既読時刻を、職種別セクションへ引き継ぐ */
+          if (readSeen["news"] != null) {
+            ["news_hair", "news_eye", "news_nail"].forEach(function (s) {
+              if (readSeen[s] == null) readSeen[s] = readSeen["news"];
+            });
+          }
           return computeUnread();
         }).catch(function () {
           /* read_state が読めなくてもアプリは止めない（ドットなしで続行） */
@@ -1018,13 +1056,26 @@
         $(id).classList.remove("hidden");
         window.scrollTo(0, 0);
       }
+      /* ページ内の2段遷移用：戻る操作の行き先を一時的に差し替える（nullならホームへ） */
+      var pageBackFn = null;
       function openPage(title, renderFn) {
+        pageBackFn = null;
+        $("back-btn").textContent = "‹ ホーム";
         $("page-title").textContent = title;
         $("page-body").innerHTML = '<div class="loading">読み込み中…</div>';
         showOnly("view-page");
         renderFn($("page-body"));
       }
-      $("back-btn").addEventListener("click", function () { showHome(); });
+      $("back-btn").addEventListener("click", function () {
+        if (pageBackFn) {
+          var fn = pageBackFn;
+          pageBackFn = null;
+          $("back-btn").textContent = "‹ ホーム";
+          fn();
+        } else {
+          showHome();
+        }
+      });
 
       /* ============ 設定の読み込み ============ */
       function loadSettings() {
@@ -1937,16 +1988,23 @@
       }
 
       /* ============ ⑦ BEAUTY NEWS ============ */
+      var NEWS_CATS = [
+        { key: "hair", label: "美容師" },
+        { key: "eye", label: "アイリスト" },
+        { key: "nail", label: "ネイリスト" }
+      ];
+      function newsCatOf(item) { return (item && item.category) || "hair"; }
+
+      /* 最初の画面：職種ブロックの選択画面 */
       function renderNews(body) {
-        sb("news?select=*&order=created_at.desc").then(function (rows) {
-          drawNews(body, rows || []);
-          markSeen("news");
-        }).catch(function (e) { body.innerHTML = ""; errBox(body, e); });
-      }
-      function drawNews(body, items) {
+        pageBackFn = null;
+        $("back-btn").textContent = "‹ ホーム";
         var html = "";
         if (isAdmin()) {
           html += '<div class="card composer"><p style="margin:0 0 2px; font-weight:700;">ニュースを追加（管理者）</p>' +
+            '<label class="flabel" for="n-cat">職種</label><select id="n-cat">' +
+            NEWS_CATS.map(function (c) { return '<option value="' + c.key + '">' + c.label + "</option>"; }).join("") +
+            "</select>" +
             '<label class="flabel" for="n-title">タイトル</label><input id="n-title" type="text" />' +
             '<label class="flabel" for="n-url">Instagramの投稿URL</label><input id="n-url" type="url" inputmode="url" placeholder="https://www.instagram.com/p/…" />' +
             '<label class="flabel" for="n-desc">概要</label><textarea id="n-desc" style="min-height:3.5em;"></textarea>' +
@@ -1955,7 +2013,54 @@
             '<label class="flabel" for="n-date">掲載日</label><input id="n-date" type="date" />' +
             '<div id="n-error"></div><div class="btnrow"><button type="button" class="btn" id="n-save">追加する</button></div></div>';
         }
-        if (!items.length) html += '<div class="empty">ニュースはまだありません。</div>';
+        html += '<div class="news-cat-list">';
+        NEWS_CATS.forEach(function (c) {
+          html += '<button type="button" class="news-cat-btn" data-ncat="' + c.key + '">' + esc(c.label) +
+            (unreadState["news_" + c.key] ? '<span class="unread-dot" aria-label="未読あり"></span>' : "") +
+            "</button>";
+        });
+        html += "</div>";
+        body.innerHTML = html;
+        body.querySelectorAll("[data-ncat]").forEach(function (b) {
+          b.addEventListener("click", function () { renderNewsList(body, b.getAttribute("data-ncat")); });
+        });
+        if (isAdmin()) {
+          var dateInput = $("n-date");
+          if (dateInput && !dateInput.value) dateInput.value = todayStr();
+          $("n-save").addEventListener("click", function () {
+            var payload = {
+              category: $("n-cat").value,
+              title: $("n-title").value.trim(),
+              instagram_url: $("n-url").value.trim() || null,
+              description: $("n-desc").value.trim() || null,
+              learning_point: $("n-learn").value.trim() || null,
+              author_handle: $("n-handle").value.trim() || null,
+              published_date: $("n-date").value || null
+            };
+            var errEl = $("n-error");
+            errEl.innerHTML = "";
+            if (!payload.title) { errBox(errEl, new Error("タイトルを入力してください。")); return; }
+            dbInsert("news", payload).then(function () { markSeen("news_" + payload.category); toast("追加しました"); renderNews(body); })
+              .catch(function (e) { errBox(errEl, e); });
+          });
+        }
+      }
+
+      /* 職種ごとのニュース一覧（従来の一覧表示・戻る操作で選択画面へ） */
+      function renderNewsList(body, cat) {
+        pageBackFn = function () { renderNews(body); };
+        $("back-btn").textContent = "‹ 戻る";
+        window.scrollTo(0, 0);
+        body.innerHTML = '<div class="loading">読み込み中…</div>';
+        sb("news?select=*&order=created_at.desc").then(function (rows) {
+          var items = (rows || []).filter(function (n) { return newsCatOf(n) === cat; });
+          drawNewsList(body, items, cat);
+          markSeen("news_" + cat);
+        }).catch(function (e) { body.innerHTML = ""; errBox(body, e); });
+      }
+      function drawNewsList(body, items, cat) {
+        var html = "";
+        if (!items.length) html += '<div class="empty">まだ登録されていません</div>';
         items.forEach(function (n) {
           var inner = "<h3>" + esc(n.title) + "</h3>" +
             '<p class="faint" style="margin:0;">' + (n.author_handle ? esc(n.author_handle) + " ・ " : "") + (n.published_date ? fmtDate(n.published_date) : "") + "</p>";
@@ -1976,29 +2081,12 @@
         });
         body.innerHTML = html;
         if (isAdmin()) {
-          var dateInput = $("n-date");
-          if (dateInput && !dateInput.value) dateInput.value = todayStr();
-          $("n-save").addEventListener("click", function () {
-            var payload = {
-              title: $("n-title").value.trim(),
-              instagram_url: $("n-url").value.trim() || null,
-              description: $("n-desc").value.trim() || null,
-              learning_point: $("n-learn").value.trim() || null,
-              author_handle: $("n-handle").value.trim() || null,
-              published_date: $("n-date").value || null
-            };
-            var errEl = $("n-error");
-            errEl.innerHTML = "";
-            if (!payload.title) { errBox(errEl, new Error("タイトルを入力してください。")); return; }
-            dbInsert("news", payload).then(function () { markSeen("news"); toast("追加しました"); renderNews(body); })
-              .catch(function (e) { errBox(errEl, e); });
-          });
           body.querySelectorAll("[data-ndel]").forEach(function (b) {
             b.addEventListener("click", function () {
               var id = Number(b.getAttribute("data-ndel"));
               askConfirm("このニュースを削除しますか？", "削除する").then(function (ok) {
                 if (!ok) return;
-                dbDelete("news", "id=eq." + id).then(function () { toast("削除しました"); renderNews(body); })
+                dbDelete("news", "id=eq." + id).then(function () { toast("削除しました"); renderNewsList(body, cat); })
                   .catch(function (e) { errBox(body, e); });
               });
             });
