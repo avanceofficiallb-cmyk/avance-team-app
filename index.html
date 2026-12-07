@@ -1371,6 +1371,15 @@
         var d = new Date();
         return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
       }
+      /* 予定の表示名：タイトルが空ならメモの先頭部分、それも無ければ「（タイトルなし）」 */
+      function eventLabel(e) {
+        if (e && e.title) return e.title;
+        if (e && e.note) {
+          var head = String(e.note).split("\n")[0];
+          return head.length > 30 ? head.slice(0, 30) + "…" : head;
+        }
+        return "（タイトルなし）";
+      }
       function renderCalendar(body) {
         var now = new Date();
         if (!calYear) { calYear = now.getFullYear(); calMonth = now.getMonth(); }
@@ -1417,7 +1426,7 @@
         html += '<h3 class="secttl">' + fmtDate(calSelected) + "の予定</h3>";
         if (!dayEvents.length) html += '<div class="empty">この日の予定はまだありません。</div>';
         dayEvents.forEach(function (e) {
-          html += '<div class="card post"><div class="phead"><span class="pauthor">' + esc(e.title) + '</span><span class="ptime">' + esc(e.author_name || "") + "</span></div>" +
+          html += '<div class="card post"><div class="phead"><span class="pauthor">' + esc(eventLabel(e)) + '</span><span class="ptime">' + esc(e.author_name || "") + "</span></div>" +
             (e.note ? '<p class="pbody">' + esc(e.note) + "</p>" : "");
           if (canModify(e.author_id)) {
             html += '<div class="pactions"><button type="button" class="mini-btn" data-eedit="' + e.id + '">編集</button><button type="button" class="mini-btn danger" data-edel="' + e.id + '">削除</button></div>';
@@ -1471,13 +1480,12 @@
         var cancelBtn = $("ev-cancel");
         if (cancelBtn) cancelBtn.addEventListener("click", function () { editingEventId = null; drawCalendar(body); });
         $("ev-save").addEventListener("click", function () {
-          var date = $("ev-date").value;
+          var date = $("ev-date").value || calSelected || todayStr();
           var title = $("ev-title").value.trim();
           var note = $("ev-note").value.trim();
           var errEl = $("ev-error");
           errEl.innerHTML = "";
-          if (!date) { errBox(errEl, new Error("日付を選んでください。")); return; }
-          if (!title) { errBox(errEl, new Error("タイトルを入力してください。")); return; }
+          if (!title && !note) { errBox(errEl, new Error("タイトルかメモのどちらかを入力してください。")); return; }
           var p;
           if (editingEventId) {
             p = dbUpdate("events", "id=eq." + editingEventId, { date: date, title: title, note: note || null });
@@ -1805,7 +1813,7 @@
           if (r.media_url && r.media_type === "image" && /^https:\/\//.test(String(r.media_url))) {
             html += '<a class="rmedia" href="' + esc(r.media_url) + '" target="_blank" rel="noopener"><img src="' + esc(r.media_url) + '" alt="レシピ画像" loading="lazy" /></a>';
           }
-          html += "<h3>" + esc(r.color_name) + "</h3>" +
+          html += "<h3>" + esc(r.color_name || r.products || "無題のレシピ") + "</h3>" +
             '<p class="faint" style="margin:0;">' + esc(r.author_name || "") + " ・ " + fmtDateTime(r.created_at) + "</p>";
           if (r.products) html += '<div class="kv"><span class="k">薬剤</span><span class="v">' + esc(r.products) + "</span></div>";
           if (r.recipe) html += '<div class="kv"><span class="k">レシピ</span><span class="v">' + esc(r.recipe) + "</span></div>";
@@ -1855,7 +1863,9 @@
           };
           var errEl = $("r-error");
           errEl.innerHTML = "";
-          if (!payload.color_name) { errBox(errEl, new Error("カラー名を入力してください。")); return; }
+          var curRec = editingRecipeId ? recipes.find(function (x) { return x.id === editingRecipeId; }) : null;
+          var hasImg = !!recipeFile || !!(curRec && curRec.media_url && curRec.media_type === "image" && !recipeDropMedia);
+          if (!payload.color_name && !payload.products && !payload.recipe && !payload.ratio && !payload.note && !hasImg) { errBox(errEl, new Error("何か1つ入力してください。")); return; }
           var editing = editingRecipeId ? recipes.find(function (x) { return x.id === editingRecipeId; }) : null;
           var oldUrl = editing ? editing.media_url : null;
           var wasEditing = !!editingRecipeId;
