@@ -2832,7 +2832,7 @@
         function updateCharStage(diffMs) {
           if (!charEl && !char2El) return;
           var remainHours = diffMs / 3600000;
-          var stage = remainHours > 336 ? 1 : remainHours > 144 ? 2 : remainHours > 24 ? 3 : 4;
+          var stage = remainHours > 336 ? 1 : remainHours > 216 ? 2 : remainHours > 96 ? 3 : 4;
           if (stage !== charStage) {
             charStage = stage;
             if (charEl) charEl.src = TAKUMA_GIFS[stage - 1];
